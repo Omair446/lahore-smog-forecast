@@ -22,7 +22,7 @@ from .alerts import DAY_EN, DAY_UR, build_alert, send_telegram
 from .config import DOCS_DATA_DIR, MODELS_DIR, ensure_dirs, load_config, load_keys, local_today
 from .data import load_recent
 from .features import LABELS, LABELS_UR, make_examples
-from .model import load, model_name, predict_pm25
+from .model import load, model_name, predict_pm25, to_numeric
 
 log = logging.getLogger("smogcast.forecast")
 
@@ -48,7 +48,7 @@ def _value_text(feat: str, value: float) -> str | None:
 
 def explain(booster, X: pd.DataFrame, feats: list[str], top: int = 4) -> list[dict]:
     """SHAP contributions (log space) averaged over stations -> the biggest reasons for the forecast."""
-    contrib = booster.predict(X[feats], pred_contrib=True)[:, :-1].mean(axis=0)
+    contrib = booster.predict(to_numeric(X[feats]), pred_contrib=True)[:, :-1].mean(axis=0)
     s = pd.Series(contrib, index=feats)
     s = s.groupby(lambda f: "season" if f in ("doy_sin", "doy_cos") else f).sum()
     s = s.drop(labels=[f for f in HIDDEN_DRIVERS if f in s.index])
@@ -149,8 +149,8 @@ def main(argv=None) -> dict:
             X = rows[feats]
             widen = float(meta.get("interval_widen_log", {}).get(str(h), 0.0))
             point = predict_pm25(models[model_name(h, None)], X)
-            lo = np.clip(np.expm1(models[model_name(h, q_lo)].predict(X) - widen), 0, None)
-            hi = np.clip(np.expm1(models[model_name(h, q_hi)].predict(X) + widen), 0, None)
+            lo = np.clip(np.expm1(models[model_name(h, q_lo)].predict(to_numeric(X)) - widen), 0, None)
+            hi = np.clip(np.expm1(models[model_name(h, q_hi)].predict(to_numeric(X)) + widen), 0, None)
             lo, hi = np.minimum(lo, point), np.maximum(hi, point)
             active = (rows["obs_n7"].fillna(0) > 0).to_numpy()
             use = active if active.any() else np.ones(len(rows), bool)  # city = stations reporting this week

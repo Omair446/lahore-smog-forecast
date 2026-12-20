@@ -35,6 +35,14 @@ def test_daily_air_needs_half_a_day():
     assert d["cams_pm25"].iloc[0] == 100.0 and np.isnan(d["cams_pm25"].iloc[1])
 
 
+def test_all_null_variable_becomes_numeric():
+    js = _hourly(pm2_5=100.0, pm10=150.0, dust=None, aerosol_optical_depth=None)
+    df = openmeteo._hourly_frame(js)
+    assert df["dust"].dtype == "float64"
+    d = openmeteo.daily_air(df)
+    assert d["cams_dust"].dtype == "float64" and d["cams_dust"].isna().all()
+
+
 def test_openaq_parsing(monkeypatch):
     locations = {"results": [
         {"id": 10, "name": "Lahore - Gulberg", "coordinates": {"latitude": 31.51, "longitude": 74.34},

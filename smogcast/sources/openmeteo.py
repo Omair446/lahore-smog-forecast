@@ -32,6 +32,9 @@ WX_VARS = ["temperature_2m", "relative_humidity_2m", "wind_speed_10m",
 def _hourly_frame(js: dict) -> pd.DataFrame:
     df = pd.DataFrame(js["hourly"])
     df["time"] = pd.to_datetime(df["time"])
+    # a variable with no data for a period comes back as all nulls (object dtype) - force numbers
+    for col in df.columns.drop("time"):
+        df[col] = pd.to_numeric(df[col], errors="coerce").astype("float64")
     return df
 
 

@@ -48,16 +48,22 @@ def augment(X: pd.DataFrame, rng: np.random.Generator, p_lag1: float, p_site: fl
 
 def fit(X: pd.DataFrame, y_log: pd.Series, params: dict, num_rounds: int,
         X_val: pd.DataFrame | None = None, y_val_log: pd.Series | None = None) -> lgb.Booster:
+    X = to_numeric(X)
     train = lgb.Dataset(X, y_log, categorical_feature=["site_code"], free_raw_data=False)
     if X_val is None:
         return lgb.train(params, train, num_boost_round=num_rounds)
-    val = lgb.Dataset(X_val, y_val_log, reference=train, categorical_feature=["site_code"])
+    val = lgb.Dataset(to_numeric(X_val), y_val_log, reference=train, categorical_feature=["site_code"])
     return lgb.train(params, train, num_boost_round=num_rounds, valid_sets=[val],
                      callbacks=[lgb.early_stopping(100, verbose=False)])
 
 
+def to_numeric(X: pd.DataFrame) -> pd.DataFrame:
+    """LightGBM needs plain numbers; anything that is not becomes NaN (treated as missing)."""
+    return X.apply(pd.to_numeric, errors="coerce").astype("float64")
+
+
 def predict_pm25(booster: lgb.Booster, X: pd.DataFrame) -> np.ndarray:
-    return np.clip(np.expm1(booster.predict(X)), 0, None)
+    return np.clip(np.expm1(booster.predict(to_numeric(X))), 0, None)
 
 
 def save(models: dict[str, lgb.Booster], meta: dict, folder: Path) -> None:

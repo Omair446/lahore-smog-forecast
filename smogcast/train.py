@@ -28,7 +28,7 @@ from . import aqi
 from .config import DOCS_DATA_DIR, MODELS_DIR, REPORTS_DIR, ensure_dirs, load_config, load_keys, local_today
 from .data import load_history
 from .features import LABELS, feature_columns, make_examples
-from .model import augment, base_params, fit, model_name, objective_params, predict_pm25, save
+from .model import augment, base_params, fit, model_name, objective_params, predict_pm25, save, to_numeric
 
 log = logging.getLogger("smogcast.train")
 
@@ -100,8 +100,8 @@ def train_horizon(df: pd.DataFrame, feats: list[str], cfg: dict, h: int, test_st
 
     # ---- conformal calibration: widen the 10-90% range until it really holds 80% of validation days
     target_cov = mcfg["quantiles"][1] - mcfg["quantiles"][0]
-    v_lo = eval_models[quantiles[1]].predict(val_part[feats])
-    v_hi = eval_models[quantiles[2]].predict(val_part[feats])
+    v_lo = eval_models[quantiles[1]].predict(to_numeric(val_part[feats]))
+    v_hi = eval_models[quantiles[2]].predict(to_numeric(val_part[feats]))
     v_y = np.log1p(val_part["y"].to_numpy())
     conformity = np.maximum(v_lo - v_y, v_y - v_hi)
     n = len(conformity)
@@ -114,8 +114,8 @@ def train_horizon(df: pd.DataFrame, feats: list[str], cfg: dict, h: int, test_st
         months = test["target_date"].dt.month.to_numpy()
         y = test["y"].to_numpy()
         pred = predict_pm25(eval_models[None], test[feats])
-        lo = widen_range(eval_models[quantiles[1]].predict(test[feats]), -widen)
-        hi = widen_range(eval_models[quantiles[2]].predict(test[feats]), widen)
+        lo = widen_range(eval_models[quantiles[1]].predict(to_numeric(test[feats])), -widen)
+        hi = widen_range(eval_models[quantiles[2]].predict(to_numeric(test[feats])), widen)
         report["interval_coverage_uncalibrated"] = round(float(np.mean(
             (y >= predict_pm25(eval_models[quantiles[1]], test[feats]))
             & (y <= predict_pm25(eval_models[quantiles[2]], test[feats])))), 3)

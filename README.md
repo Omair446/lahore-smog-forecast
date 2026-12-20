@@ -78,7 +78,7 @@ After that it runs by itself: a forecast every morning at 05:40 PKT and retraini
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                       # 26 tests, simulated data, no internet needed
+python -m pytest -q                       # 27 tests, simulated data, no internet needed
 python -m smogcast.train --offline        # full pipeline on SIMULATED data
 python -m smogcast.forecast --offline
 python -m http.server -d docs 8000        # open http://localhost:8000

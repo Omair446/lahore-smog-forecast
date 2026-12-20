@@ -134,7 +134,7 @@ Training scores can be misleading, so the system also keeps grading itself in re
 |---|---|---|
 | `forecast.yml` | daily, 05:40 PKT | forecast → commit `docs/data` → website updates |
 | `train.yml` | weekly (Monday 02:10 PKT) + by hand | retrain → forecast → commit models and reports |
-| `tests.yml` | when code changes | run the 26 tests |
+| `tests.yml` | when code changes | run the 27 tests |
 
 API keys live in **GitHub Secrets**, never in the code. `sources/http.py` also blanks keys out of any error message. It retries automatically when an API is busy (HTTP 429) or down (5xx).
 
