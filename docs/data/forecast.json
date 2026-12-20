@@ -1,0 +1,855 @@
+{
+  "generated_at": "2026-12-20T10:47:53+00:00",
+  "issued_for": "2026-12-20",
+  "mode": "ml",
+  "simulated": false,
+  "city": {
+    "name": "Lahore",
+    "name_ur": "لاہور",
+    "lat": 31.5204,
+    "lon": 74.3587,
+    "timezone": "Asia/Karachi"
+  },
+  "model_trained_at": "2026-12-20T10:46:04+00:00",
+  "days": [
+    {
+      "h": 0,
+      "date": "2026-12-20",
+      "label_en": "Today",
+      "label_ur": "آج",
+      "pm25": 305.4,
+      "aqi": 460,
+      "beyond_index": false,
+      "category": "hazardous",
+      "category_en": "Hazardous",
+      "category_ur": "خطرناک",
+      "color": "#7e0023",
+      "advice_en": "Health emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
+      "advice_ur": "صحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔",
+      "pm25_low": 252.8,
+      "pm25_high": 348.6,
+      "cams_pm25": 109.1
+    },
+    {
+      "h": 1,
+      "date": "2026-12-21",
+      "label_en": "Tomorrow",
+      "label_ur": "کل",
+      "pm25": 247.8,
+      "aqi": 345,
+      "beyond_index": false,
+      "category": "hazardous",
+      "category_en": "Hazardous",
+      "category_ur": "خطرناک",
+      "color": "#7e0023",
+      "advice_en": "Health emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
+      "advice_ur": "صحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔",
+      "pm25_low": 201.2,
+      "pm25_high": 328.6,
+      "cams_pm25": 95.2
+    },
+    {
+      "h": 2,
+      "date": "2026-12-22",
+      "label_en": "Day after",
+      "label_ur": "پرسوں",
+      "pm25": 257.3,
+      "aqi": 364,
+      "beyond_index": false,
+      "category": "hazardous",
+      "category_en": "Hazardous",
+      "category_ur": "خطرناک",
+      "color": "#7e0023",
+      "advice_en": "Health emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
+      "advice_ur": "صحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔",
+      "pm25_low": 203.9,
+      "pm25_high": 340.8,
+      "cams_pm25": 109.3
+    }
+  ],
+  "drivers": {
+    "0": [
+      {
+        "feature": "season",
+        "label_en": "Time of year",
+        "label_ur": "موسم",
+        "direction": "up",
+        "share_pct": 41.8,
+        "value_text": null
+      },
+      {
+        "feature": "obs_lag1",
+        "label_en": "Yesterday's smog level",
+        "label_ur": "کل کی اسموگ",
+        "direction": "up",
+        "share_pct": 10.9,
+        "value_text": "319 µg/m³"
+      },
+      {
+        "feature": "obs_mean7",
+        "label_en": "Last week's average smog",
+        "label_ur": "پچھلے ہفتے کی اوسط اسموگ",
+        "direction": "up",
+        "share_pct": 8.2,
+        "value_text": "262 µg/m³"
+      },
+      {
+        "feature": "cams_pm25_t",
+        "label_en": "CAMS air-quality model forecast",
+        "label_ur": "فضائی معیار کے ماڈل کی پیشگوئی",
+        "direction": "up",
+        "share_pct": 7.4,
+        "value_text": "109 µg/m³"
+      }
+    ],
+    "1": [
+      {
+        "feature": "season",
+        "label_en": "Time of year",
+        "label_ur": "موسم",
+        "direction": "up",
+        "share_pct": 51.4,
+        "value_text": null
+      },
+      {
+        "feature": "cams_bias7",
+        "label_en": "Recent CAMS error at this station",
+        "label_ur": "اسٹیشن پر ماڈل کی حالیہ غلطی",
+        "direction": "up",
+        "share_pct": 9.2,
+        "value_text": "171 µg/m³"
+      },
+      {
+        "feature": "obs_mean7",
+        "label_en": "Last week's average smog",
+        "label_ur": "پچھلے ہفتے کی اوسط اسموگ",
+        "direction": "up",
+        "share_pct": 8.3,
+        "value_text": "262 µg/m³"
+      },
+      {
+        "feature": "cams_pm25_t",
+        "label_en": "CAMS air-quality model forecast",
+        "label_ur": "فضائی معیار کے ماڈل کی پیشگوئی",
+        "direction": "up",
+        "share_pct": 5.4,
+        "value_text": "95 µg/m³"
+      }
+    ],
+    "2": [
+      {
+        "feature": "season",
+        "label_en": "Time of year",
+        "label_ur": "موسم",
+        "direction": "up",
+        "share_pct": 50.4,
+        "value_text": null
+      },
+      {
+        "feature": "cams_pm25_t",
+        "label_en": "CAMS air-quality model forecast",
+        "label_ur": "فضائی معیار کے ماڈل کی پیشگوئی",
+        "direction": "up",
+        "share_pct": 9.3,
+        "value_text": "109 µg/m³"
+      },
+      {
+        "feature": "cams_bias7",
+        "label_en": "Recent CAMS error at this station",
+        "label_ur": "اسٹیشن پر ماڈل کی حالیہ غلطی",
+        "direction": "up",
+        "share_pct": 7.6,
+        "value_text": "171 µg/m³"
+      },
+      {
+        "feature": "obs_mean7",
+        "label_en": "Last week's average smog",
+        "label_ur": "پچھلے ہفتے کی اوسط اسموگ",
+        "direction": "up",
+        "share_pct": 7.3,
+        "value_text": "262 µg/m³"
+      }
+    ]
+  },
+  "weather": [
+    {
+      "h": 0,
+      "wind_ms": 0.9,
+      "mixing_height_m": 125.0,
+      "rain_mm": 0.0,
+      "humidity_pct": 75.0,
+      "temp_c": 13.3
+    },
+    {
+      "h": 1,
+      "wind_ms": 1.5,
+      "mixing_height_m": 162.0,
+      "rain_mm": 0.0,
+      "humidity_pct": 79.0,
+      "temp_c": 14.6
+    },
+    {
+      "h": 2,
+      "wind_ms": 1.5,
+      "mixing_height_m": 163.0,
+      "rain_mm": 0.0,
+      "humidity_pct": 83.0,
+      "temp_c": 14.2
+    }
+  ],
+  "fires_yesterday": null,
+  "sites": [
+    {
+      "site": "s25135",
+      "name": "US Diplomatic Post: Lahore",
+      "lat": 31.560078,
+      "lon": 74.33589,
+      "provider": "StateAir Lahore",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 287.6,
+          "aqi": 425,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 224.8,
+          "aqi": 299,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 234.7,
+          "aqi": 319,
+          "category": "hazardous",
+          "color": "#7e0023"
+        }
+      ],
+      "last_reading": null
+    },
+    {
+      "site": "s7466365",
+      "name": "Lahore",
+      "lat": 31.54815,
+      "lon": 74.34396,
+      "provider": "Clarity",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 234.2,
+          "aqi": 318,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 186.6,
+          "aqi": 261,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 201.8,
+          "aqi": 277,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": null
+    },
+    {
+      "site": "s13137726",
+      "name": "Barki, Lahore",
+      "lat": 31.4591591,
+      "lon": 74.5396309,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": true,
+          "pm25": 305.4,
+          "aqi": 460,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": true,
+          "pm25": 247.8,
+          "aqi": 345,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 2,
+          "active": true,
+          "pm25": 257.3,
+          "aqi": 364,
+          "category": "hazardous",
+          "color": "#7e0023"
+        }
+      ],
+      "last_reading": {
+        "date": "2026-12-19",
+        "pm25": 319.0
+      }
+    },
+    {
+      "site": "s13154528",
+      "name": "Learning Alliance Intl. DHA",
+      "lat": 31.525621,
+      "lon": 74.436078,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 255.3,
+          "aqi": 360,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 200.3,
+          "aqi": 275,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 213.8,
+          "aqi": 288,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": {
+        "date": "2026-12-05",
+        "pm25": 171.0
+      }
+    },
+    {
+      "site": "s13155469",
+      "name": "FOOT & MOUTH DISEASE RESEARCH CENTRE",
+      "lat": 31.53574,
+      "lon": 74.43538,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 289.7,
+          "aqi": 429,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 226.1,
+          "aqi": 302,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 229.3,
+          "aqi": 308,
+          "category": "hazardous",
+          "color": "#7e0023"
+        }
+      ],
+      "last_reading": {
+        "date": "2026-12-03",
+        "pm25": 445.0
+      }
+    },
+    {
+      "site": "s13156083",
+      "name": "HBFC Society, DHA Phase 5 (Hussainy House)",
+      "lat": 31.4571645,
+      "lon": 74.4106586,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 239.8,
+          "aqi": 329,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 187.3,
+          "aqi": 262,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 196.4,
+          "aqi": 271,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": {
+        "date": "2026-12-05",
+        "pm25": 180.0
+      }
+    },
+    {
+      "site": "s13182280",
+      "name": "Sandha Road",
+      "lat": 31.562302,
+      "lon": 74.3027031,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 250.3,
+          "aqi": 350,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 198.8,
+          "aqi": 274,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 211.1,
+          "aqi": 286,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": {
+        "date": "2026-12-05",
+        "pm25": 141.0
+      }
+    },
+    {
+      "site": "s13183459",
+      "name": "Ravi Road",
+      "lat": 31.602875,
+      "lon": 74.300927,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 305.7,
+          "aqi": 461,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 229.7,
+          "aqi": 309,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 235.3,
+          "aqi": 320,
+          "category": "hazardous",
+          "color": "#7e0023"
+        }
+      ],
+      "last_reading": null
+    },
+    {
+      "site": "s13190998",
+      "name": "IEEE, Punjab University, LHR",
+      "lat": 31.495322,
+      "lon": 74.295056,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 263.9,
+          "aqi": 377,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 203.4,
+          "aqi": 278,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 216.5,
+          "aqi": 291,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": {
+        "date": "2026-12-05",
+        "pm25": 278.0
+      }
+    },
+    {
+      "site": "s13192746",
+      "name": "Model Town",
+      "lat": 31.491676,
+      "lon": 74.313288,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 245.1,
+          "aqi": 340,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 191.0,
+          "aqi": 266,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 204.1,
+          "aqi": 279,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": {
+        "date": "2026-12-05",
+        "pm25": 170.0
+      }
+    },
+    {
+      "site": "s13223107",
+      "name": "College Road",
+      "lat": 31.421799,
+      "lon": 74.274837,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 264.1,
+          "aqi": 378,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 204.1,
+          "aqi": 279,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 214.9,
+          "aqi": 290,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": null
+    },
+    {
+      "site": "s13230942",
+      "name": "Kahna Hospital ",
+      "lat": 31.371023502439286,
+      "lon": 74.36487268127355,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 324.9,
+          "aqi": 499,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 245.2,
+          "aqi": 340,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 254.1,
+          "aqi": 358,
+          "category": "hazardous",
+          "color": "#7e0023"
+        }
+      ],
+      "last_reading": null
+    },
+    {
+      "site": "s13238783",
+      "name": "Gulberg III",
+      "lat": 31.508051,
+      "lon": 74.337544,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 268.4,
+          "aqi": 386,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 207.1,
+          "aqi": 282,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 213.6,
+          "aqi": 288,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": null
+    },
+    {
+      "site": "s13302769",
+      "name": "Samanabad",
+      "lat": 31.541983,
+      "lon": 74.298065,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 223.5,
+          "aqi": 298,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 180.4,
+          "aqi": 255,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 187.7,
+          "aqi": 263,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        }
+      ],
+      "last_reading": null
+    },
+    {
+      "site": "s13341452",
+      "name": "Forman Christian College & Chartered University",
+      "lat": 31.521146,
+      "lon": 74.333954,
+      "provider": "AirGradient",
+      "days": [
+        {
+          "h": 0,
+          "active": false,
+          "pm25": 282.3,
+          "aqi": 414,
+          "category": "hazardous",
+          "color": "#7e0023"
+        },
+        {
+          "h": 1,
+          "active": false,
+          "pm25": 217.0,
+          "aqi": 292,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
+          "h": 2,
+          "active": false,
+          "pm25": 225.7,
+          "aqi": 301,
+          "category": "hazardous",
+          "color": "#7e0023"
+        }
+      ],
+      "last_reading": null
+    }
+  ],
+  "recent": [
+    {
+      "date": "2026-11-29",
+      "obs": 243.5,
+      "cams": 191.3
+    },
+    {
+      "date": "2026-11-30",
+      "obs": 239.0,
+      "cams": 208.4
+    },
+    {
+      "date": "2026-12-01",
+      "obs": 278.5,
+      "cams": 215.6
+    },
+    {
+      "date": "2026-12-02",
+      "obs": 315.5,
+      "cams": 234.7
+    },
+    {
+      "date": "2026-12-03",
+      "obs": 275.0,
+      "cams": 236.5
+    },
+    {
+      "date": "2026-12-04",
+      "obs": 210.5,
+      "cams": 166.7
+    },
+    {
+      "date": "2026-12-05",
+      "obs": 175.5,
+      "cams": 127.0
+    },
+    {
+      "date": "2026-12-06",
+      "obs": 182.0,
+      "cams": 75.2
+    },
+    {
+      "date": "2026-12-07",
+      "obs": 198.0,
+      "cams": 66.9
+    },
+    {
+      "date": "2026-12-08",
+      "obs": 200.0,
+      "cams": 76.0
+    },
+    {
+      "date": "2026-12-09",
+      "obs": 217.0,
+      "cams": 69.6
+    },
+    {
+      "date": "2026-12-10",
+      "obs": 137.0,
+      "cams": 49.6
+    },
+    {
+      "date": "2026-12-11",
+      "obs": 142.0,
+      "cams": 61.3
+    },
+    {
+      "date": "2026-12-12",
+      "obs": 257.0,
+      "cams": 94.7
+    },
+    {
+      "date": "2026-12-13",
+      "obs": 325.0,
+      "cams": 55.9
+    },
+    {
+      "date": "2026-12-14",
+      "obs": 249.0,
+      "cams": 65.1
+    },
+    {
+      "date": "2026-12-15",
+      "obs": 250.0,
+      "cams": 93.1
+    },
+    {
+      "date": "2026-12-16",
+      "obs": 258.0,
+      "cams": 138.1
+    },
+    {
+      "date": "2026-12-17",
+      "obs": 224.0,
+      "cams": 92.2
+    },
+    {
+      "date": "2026-12-18",
+      "obs": 212.0,
+      "cams": 73.4
+    },
+    {
+      "date": "2026-12-19",
+      "obs": 319.0,
+      "cams": 118.7
+    }
+  ],
+  "sources": [
+    "Ground sensors: OpenAQ (openaq.org) - data owners as listed by OpenAQ",
+    "Air-quality model: Copernicus Atmosphere Monitoring Service via Open-Meteo.com (CC BY 4.0)",
+    "Weather: Open-Meteo.com (CC BY 4.0)",
+    "Fires: NASA FIRMS (VIIRS)"
+  ],
+  "live_scorecard": {},
+  "alert": {
+    "level": "hazardous",
+    "should_send": true,
+    "sent": false,
+    "message_en": "Lahore smog forecast - 2026-12-20\nToday: Hazardous (AQI 460, PM2.5 ~305 µg/m³)\nTomorrow: Hazardous (AQI 345, PM2.5 ~248 µg/m³)\n\nHealth emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
+    "message_ur": "لاہور اسموگ کی پیشگوئی\nآج: خطرناک (AQI 460)\nکل: خطرناک (AQI 345)\n\nصحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔"
+  }
+}

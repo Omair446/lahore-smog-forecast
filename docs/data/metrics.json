@@ -1,0 +1,408 @@
+{
+  "trained_at": "2026-12-20T10:46:04+00:00",
+  "simulated": false,
+  "data": {
+    "start": "2022-08-05",
+    "end": "2026-12-19",
+    "n_sites": 15,
+    "n_rows": 23523,
+    "with_fires": false
+  },
+  "test_period": {
+    "start": "2025-12-20",
+    "end": "2026-12-19"
+  },
+  "horizons": {
+    "0": {
+      "interval_coverage_uncalibrated": 0.544,
+      "interval_widen_log": 0.068,
+      "model": {
+        "n": 4230,
+        "mae": 20.23,
+        "rmse": 29.92,
+        "bias": 5.27,
+        "winter_mae": 39.45,
+        "category_accuracy": 0.637,
+        "detect_unhealthy": {
+          "precision": 0.856,
+          "recall": 0.91,
+          "f1": 0.882,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.855,
+          "recall": 0.952,
+          "f1": 0.901,
+          "events": 1221
+        }
+      },
+      "persistence": {
+        "n": 4230,
+        "mae": 23.54,
+        "rmse": 35.63,
+        "bias": 0.15,
+        "winter_mae": 45.94,
+        "category_accuracy": 0.597,
+        "detect_unhealthy": {
+          "precision": 0.852,
+          "recall": 0.856,
+          "f1": 0.854,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.863,
+          "recall": 0.86,
+          "f1": 0.861,
+          "events": 1221
+        }
+      },
+      "cams_raw": {
+        "n": 4230,
+        "mae": 42.47,
+        "rmse": 63.66,
+        "bias": -28.19,
+        "winter_mae": 92.04,
+        "category_accuracy": 0.382,
+        "detect_unhealthy": {
+          "precision": 0.744,
+          "recall": 0.749,
+          "f1": 0.747,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.96,
+          "recall": 0.417,
+          "f1": 0.581,
+          "events": 1221
+        }
+      },
+      "cams_bias": {
+        "n": 4230,
+        "mae": 24.25,
+        "rmse": 36.22,
+        "bias": 0.3,
+        "winter_mae": 46.46,
+        "category_accuracy": 0.575,
+        "detect_unhealthy": {
+          "precision": 0.827,
+          "recall": 0.879,
+          "f1": 0.852,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.882,
+          "recall": 0.88,
+          "f1": 0.881,
+          "events": 1221
+        }
+      },
+      "interval_coverage": 0.667,
+      "skill_vs_persistence": 0.141,
+      "skill_vs_cams_raw": 0.524,
+      "skill_vs_cams_bias": 0.166
+    },
+    "1": {
+      "interval_coverage_uncalibrated": 0.493,
+      "interval_widen_log": 0.089,
+      "model": {
+        "n": 4230,
+        "mae": 23.16,
+        "rmse": 34.85,
+        "bias": 6.38,
+        "winter_mae": 46.83,
+        "category_accuracy": 0.608,
+        "detect_unhealthy": {
+          "precision": 0.832,
+          "recall": 0.902,
+          "f1": 0.865,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.839,
+          "recall": 0.952,
+          "f1": 0.892,
+          "events": 1221
+        }
+      },
+      "persistence": {
+        "n": 4230,
+        "mae": 29.95,
+        "rmse": 44.54,
+        "bias": 0.13,
+        "winter_mae": 60.58,
+        "category_accuracy": 0.501,
+        "detect_unhealthy": {
+          "precision": 0.81,
+          "recall": 0.816,
+          "f1": 0.813,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.83,
+          "recall": 0.832,
+          "f1": 0.831,
+          "events": 1221
+        }
+      },
+      "cams_raw": {
+        "n": 4230,
+        "mae": 42.47,
+        "rmse": 63.66,
+        "bias": -28.19,
+        "winter_mae": 92.04,
+        "category_accuracy": 0.382,
+        "detect_unhealthy": {
+          "precision": 0.744,
+          "recall": 0.749,
+          "f1": 0.747,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.96,
+          "recall": 0.417,
+          "f1": 0.581,
+          "events": 1221
+        }
+      },
+      "cams_bias": {
+        "n": 4230,
+        "mae": 25.9,
+        "rmse": 39.08,
+        "bias": 0.4,
+        "winter_mae": 50.95,
+        "category_accuracy": 0.563,
+        "detect_unhealthy": {
+          "precision": 0.823,
+          "recall": 0.881,
+          "f1": 0.851,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.882,
+          "recall": 0.873,
+          "f1": 0.877,
+          "events": 1221
+        }
+      },
+      "interval_coverage": 0.648,
+      "skill_vs_persistence": 0.227,
+      "skill_vs_cams_raw": 0.455,
+      "skill_vs_cams_bias": 0.106
+    },
+    "2": {
+      "interval_coverage_uncalibrated": 0.479,
+      "interval_widen_log": 0.1238,
+      "model": {
+        "n": 4230,
+        "mae": 24.23,
+        "rmse": 36.55,
+        "bias": 6.87,
+        "winter_mae": 49.29,
+        "category_accuracy": 0.593,
+        "detect_unhealthy": {
+          "precision": 0.831,
+          "recall": 0.889,
+          "f1": 0.859,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.833,
+          "recall": 0.955,
+          "f1": 0.89,
+          "events": 1221
+        }
+      },
+      "persistence": {
+        "n": 4230,
+        "mae": 33.02,
+        "rmse": 50.68,
+        "bias": -0.11,
+        "winter_mae": 71.78,
+        "category_accuracy": 0.482,
+        "detect_unhealthy": {
+          "precision": 0.811,
+          "recall": 0.815,
+          "f1": 0.813,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.814,
+          "recall": 0.809,
+          "f1": 0.811,
+          "events": 1221
+        }
+      },
+      "cams_raw": {
+        "n": 4230,
+        "mae": 42.47,
+        "rmse": 63.66,
+        "bias": -28.19,
+        "winter_mae": 92.04,
+        "category_accuracy": 0.382,
+        "detect_unhealthy": {
+          "precision": 0.744,
+          "recall": 0.749,
+          "f1": 0.747,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.96,
+          "recall": 0.417,
+          "f1": 0.581,
+          "events": 1221
+        }
+      },
+      "cams_bias": {
+        "n": 4230,
+        "mae": 26.74,
+        "rmse": 40.71,
+        "bias": 0.63,
+        "winter_mae": 53.86,
+        "category_accuracy": 0.552,
+        "detect_unhealthy": {
+          "precision": 0.813,
+          "recall": 0.883,
+          "f1": 0.847,
+          "events": 2421
+        },
+        "detect_very_unhealthy": {
+          "precision": 0.874,
+          "recall": 0.879,
+          "f1": 0.877,
+          "events": 1221
+        }
+      },
+      "interval_coverage": 0.684,
+      "skill_vs_persistence": 0.266,
+      "skill_vs_cams_raw": 0.429,
+      "skill_vs_cams_bias": 0.094
+    }
+  },
+  "importance": [
+    {
+      "feature": "season",
+      "label": "Season",
+      "gain_pct": 60.3
+    },
+    {
+      "feature": "obs_mean7",
+      "label": "Last week's average smog",
+      "gain_pct": 8.2
+    },
+    {
+      "feature": "obs_max7",
+      "label": "Last week's worst day",
+      "gain_pct": 7.1
+    },
+    {
+      "feature": "cams_pm25_t",
+      "label": "CAMS air-quality model forecast",
+      "gain_pct": 6.0
+    },
+    {
+      "feature": "cams_pm25_max_t",
+      "label": "CAMS worst-hour forecast",
+      "gain_pct": 3.0
+    },
+    {
+      "feature": "ws_t",
+      "label": "Wind speed",
+      "gain_pct": 2.4
+    },
+    {
+      "feature": "cams_bias7",
+      "label": "Recent CAMS error at this station",
+      "gain_pct": 2.0
+    },
+    {
+      "feature": "site_code",
+      "label": "Station location",
+      "gain_pct": 1.7
+    },
+    {
+      "feature": "cams_dust_t",
+      "label": "Desert dust forecast",
+      "gain_pct": 1.4
+    },
+    {
+      "feature": "blh_mean_t",
+      "label": "Mixing height (how high smog can spread)",
+      "gain_pct": 1.3
+    },
+    {
+      "feature": "precip_t",
+      "label": "Rain on the day",
+      "gain_pct": 0.9
+    },
+    {
+      "feature": "t2m_t",
+      "label": "Temperature",
+      "gain_pct": 0.8
+    },
+    {
+      "feature": "cams_aod_t",
+      "label": "Haze in the air column (AOD)",
+      "gain_pct": 0.7
+    },
+    {
+      "feature": "obs_lag1",
+      "label": "Yesterday's smog level",
+      "gain_pct": 0.6
+    },
+    {
+      "feature": "v_t",
+      "label": "North-south wind",
+      "gain_pct": 0.5
+    },
+    {
+      "feature": "u_t",
+      "label": "East-west wind",
+      "gain_pct": 0.5
+    },
+    {
+      "feature": "precip_lag1",
+      "label": "Rain yesterday",
+      "gain_pct": 0.4
+    },
+    {
+      "feature": "rh_t",
+      "label": "Humidity",
+      "gain_pct": 0.4
+    },
+    {
+      "feature": "cams_pm10_t",
+      "label": "Coarse dust (PM10) forecast",
+      "gain_pct": 0.4
+    },
+    {
+      "feature": "ws_min_t",
+      "label": "Calmest hour wind",
+      "gain_pct": 0.3
+    },
+    {
+      "feature": "obs_lag3",
+      "label": "Smog 3 days ago",
+      "gain_pct": 0.3
+    },
+    {
+      "feature": "blh_min_t",
+      "label": "Lowest mixing height",
+      "gain_pct": 0.3
+    },
+    {
+      "feature": "cams_lag1",
+      "label": "CAMS level yesterday",
+      "gain_pct": 0.3
+    },
+    {
+      "feature": "obs_lag2",
+      "label": "Smog 2 days ago",
+      "gain_pct": 0.2
+    },
+    {
+      "feature": "obs_n7",
+      "label": "Sensor data available",
+      "gain_pct": 0.0
+    }
+  ]
+}

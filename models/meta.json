@@ -1,0 +1,242 @@
+{
+  "trained_at": "2026-12-20T10:46:04+00:00",
+  "simulated": false,
+  "features": [
+    "obs_lag1",
+    "obs_lag2",
+    "obs_lag3",
+    "obs_mean7",
+    "obs_max7",
+    "obs_n7",
+    "cams_bias7",
+    "cams_pm25_t",
+    "cams_pm25_max_t",
+    "cams_pm10_t",
+    "cams_dust_t",
+    "cams_aod_t",
+    "cams_lag1",
+    "t2m_t",
+    "rh_t",
+    "ws_t",
+    "ws_min_t",
+    "u_t",
+    "v_t",
+    "precip_t",
+    "blh_mean_t",
+    "blh_min_t",
+    "precip_lag1",
+    "doy_sin",
+    "doy_cos",
+    "site_code"
+  ],
+  "with_fires": false,
+  "horizons": [
+    0,
+    1,
+    2
+  ],
+  "quantiles": [
+    0.1,
+    0.9
+  ],
+  "site_codes": {
+    "s25135": 0,
+    "s7466365": 1,
+    "s13137726": 2,
+    "s13154528": 3,
+    "s13155469": 4,
+    "s13156083": 5,
+    "s13182280": 6,
+    "s13183459": 7,
+    "s13190998": 8,
+    "s13192746": 9,
+    "s13223107": 10,
+    "s13230942": 11,
+    "s13238783": 12,
+    "s13302769": 13,
+    "s13341452": 14
+  },
+  "sites": [
+    {
+      "site": "s25135",
+      "sensor_id": 25135,
+      "location_id": 8664,
+      "name": "US Diplomatic Post: Lahore",
+      "lat": 31.560078,
+      "lon": 74.33589,
+      "provider": "StateAir Lahore",
+      "last_seen": "2025-03-04T12:00:00Z",
+      "valid_days": 731
+    },
+    {
+      "site": "s7466365",
+      "sensor_id": 7466365,
+      "location_id": 1894641,
+      "name": "Lahore",
+      "lat": 31.54815,
+      "lon": 74.34396,
+      "provider": "Clarity",
+      "last_seen": "2026-08-31T20:03:02Z",
+      "valid_days": 902
+    },
+    {
+      "site": "s13137726",
+      "sensor_id": 13137726,
+      "location_id": 4515157,
+      "name": "Barki, Lahore",
+      "lat": 31.4591591,
+      "lon": 74.5396309,
+      "provider": "AirGradient",
+      "last_seen": "2026-12-20T10:00:00Z",
+      "valid_days": 483
+    },
+    {
+      "site": "s13154528",
+      "sensor_id": 13154528,
+      "location_id": 4527173,
+      "name": "Learning Alliance Intl. DHA",
+      "lat": 31.525621,
+      "lon": 74.436078,
+      "provider": "AirGradient",
+      "last_seen": "2026-12-05T13:00:00Z",
+      "valid_days": 533
+    },
+    {
+      "site": "s13155469",
+      "sensor_id": 13155469,
+      "location_id": 4527306,
+      "name": "FOOT & MOUTH DISEASE RESEARCH CENTRE",
+      "lat": 31.53574,
+      "lon": 74.43538,
+      "provider": "AirGradient",
+      "last_seen": "2026-12-04T02:00:00Z",
+      "valid_days": 507
+    },
+    {
+      "site": "s13156083",
+      "sensor_id": 13156083,
+      "location_id": 4527402,
+      "name": "HBFC Society, DHA Phase 5 (Hussainy House)",
+      "lat": 31.4571645,
+      "lon": 74.4106586,
+      "provider": "AirGradient",
+      "last_seen": "2026-12-05T14:00:00Z",
+      "valid_days": 504
+    },
+    {
+      "site": "s13182280",
+      "sensor_id": 13182280,
+      "location_id": 4554729,
+      "name": "Sandha Road",
+      "lat": 31.562302,
+      "lon": 74.3027031,
+      "provider": "AirGradient",
+      "last_seen": "2026-12-05T08:00:00Z",
+      "valid_days": 420
+    },
+    {
+      "site": "s13183459",
+      "sensor_id": 13183459,
+      "location_id": 4555745,
+      "name": "Ravi Road",
+      "lat": 31.602875,
+      "lon": 74.300927,
+      "provider": "AirGradient",
+      "last_seen": "2026-11-25T04:00:00Z",
+      "valid_days": 406
+    },
+    {
+      "site": "s13190998",
+      "sensor_id": 13190998,
+      "location_id": 4565933,
+      "name": "IEEE, Punjab University, LHR",
+      "lat": 31.495322,
+      "lon": 74.295056,
+      "provider": "AirGradient",
+      "last_seen": "2026-12-05T14:00:00Z",
+      "valid_days": 483
+    },
+    {
+      "site": "s13192746",
+      "sensor_id": 13192746,
+      "location_id": 4568423,
+      "name": "Model Town",
+      "lat": 31.491676,
+      "lon": 74.313288,
+      "provider": "AirGradient",
+      "last_seen": "2026-12-05T14:00:00Z",
+      "valid_days": 527
+    },
+    {
+      "site": "s13223107",
+      "sensor_id": 13223107,
+      "location_id": 4605119,
+      "name": "College Road",
+      "lat": 31.421799,
+      "lon": 74.274837,
+      "provider": "AirGradient",
+      "last_seen": "2026-11-22T10:00:00Z",
+      "valid_days": 435
+    },
+    {
+      "site": "s13230942",
+      "sensor_id": 13230942,
+      "location_id": 4609353,
+      "name": "Kahna Hospital ",
+      "lat": 31.371023502439286,
+      "lon": 74.36487268127355,
+      "provider": "AirGradient",
+      "last_seen": "2026-12-05T14:00:00Z",
+      "valid_days": 442
+    },
+    {
+      "site": "s13238783",
+      "sensor_id": 13238783,
+      "location_id": 4618814,
+      "name": "Gulberg III",
+      "lat": 31.508051,
+      "lon": 74.337544,
+      "provider": "AirGradient",
+      "last_seen": "2026-11-26T11:00:00Z",
+      "valid_days": 523
+    },
+    {
+      "site": "s13302769",
+      "sensor_id": 13302769,
+      "location_id": 4700982,
+      "name": "Samanabad",
+      "lat": 31.541983,
+      "lon": 74.298065,
+      "provider": "AirGradient",
+      "last_seen": "2026-11-24T10:00:00Z",
+      "valid_days": 464
+    },
+    {
+      "site": "s13341452",
+      "sensor_id": 13341452,
+      "location_id": 4757305,
+      "name": "Forman Christian College & Chartered University",
+      "lat": 31.521146,
+      "lon": 74.333954,
+      "provider": "AirGradient",
+      "last_seen": "2026-11-19T12:00:00Z",
+      "valid_days": 481
+    }
+  ],
+  "best_iterations": {
+    "h0_point": 303,
+    "h0_q10": 792,
+    "h0_q90": 102,
+    "h1_point": 256,
+    "h1_q10": 1689,
+    "h1_q90": 115,
+    "h2_point": 187,
+    "h2_q10": 1605,
+    "h2_q90": 124
+  },
+  "interval_widen_log": {
+    "0": 0.0680173878096282,
+    "1": 0.08898098368547783,
+    "2": 0.12379535692839902
+  }
+}
