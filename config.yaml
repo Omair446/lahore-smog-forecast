@@ -1,0 +1,48 @@
+# SmogCast Lahore - project settings
+# Change values here instead of editing code.
+
+city:
+  name: Lahore
+  name_ur: لاہور
+  lat: 31.5204
+  lon: 74.3587
+  timezone: Asia/Karachi
+
+# Open-Meteo has CAMS air-quality data from August 2022, so training starts there.
+history_start: "2022-08-01"
+
+# 0 = today, 1 = tomorrow, 2 = day after tomorrow
+horizons: [0, 1, 2]
+
+openaq:
+  radius_m: 25000            # OpenAQ allows at most 25 km
+  pm25_parameter_id: 2
+  max_sites: 15              # keep the sites with the most clean data
+  min_valid_days: 120        # a site needs this many good days to be used
+  min_coverage_pct: 50       # drop days where the sensor reported < 50% of hours
+  value_range: [1, 1500]     # µg/m³; values outside are sensor errors
+
+firms:
+  source_archive: VIIRS_NOAA20_SP    # quality-checked archive
+  source_recent: VIIRS_NOAA20_NRT    # near-real-time (last few months)
+  archive_lag_days: 90               # older than this -> use the archive source
+  bbox: [72.0, 29.0, 77.5, 33.0]     # west,south,east,north: Punjab on both sides of the border
+  east_split_lon: 74.5               # fires east of this longitude count as "east of Lahore"
+  drop_low_confidence: true
+
+weather:
+  # historical_forecast = archived weather FORECASTS (matches what we use live -> no leakage)
+  # archive = reanalysis (fallback if the first one fails)
+  history_source: historical_forecast
+
+model:
+  test_days: 365             # last 12 months are held out to measure accuracy
+  feature_dropout: 0.2       # randomly hide yesterday's reading in training (sensors are often late)
+  site_dropout: 0.1          # randomly hide all station history (works for new / broken stations)
+  quantiles: [0.1, 0.9]      # 80% forecast range
+  seed: 42
+
+alerts:
+  # send Telegram alert when today or tomorrow reaches this level or worse
+  min_category: unhealthy_sensitive
+  dashboard_url: ""          # put your GitHub Pages link here so alerts can link to it

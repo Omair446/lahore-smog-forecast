@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmogCast Lahore - 3-day smog forecast</title>
+<meta name="description" content="Machine-learning smog (PM2.5) forecast for Lahore for today and the next two days, with health advice in English and Urdu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22%238f3f97%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0f1115;
+    --surface: #15171c;
+    --surface-2: #1c1f26;
+    --border: #2a2e37;
+    --text: #eceef2;
+    --text-2: #a3a9b5;
+    --text-3: #7d8492;
+    --s1: #338ced;   /* measured  */
+    --s2: #e76624;   /* SmogCast forecast */
+    --s3: #00a888;   /* CAMS model */
+    --radius: 16px;
+    --ur: "Noto Nastaliq Urdu", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 20% -10%, #262a33 0%, transparent 60%),
+                radial-gradient(900px 500px at 110% 10%, #241f1c 0%, transparent 55%), var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  [dir="rtl"] .t, [dir="rtl"] .ur-able { font-family: var(--ur); line-height: 2.1; }
+  .ltr { direction: ltr; }
+
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .brand h1 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .brand p { margin: 2px 0 0; color: var(--text-2); font-size: 0.92rem; }
+  .lang { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; flex-shrink: 0; }
+  .lang button { all: unset; cursor: pointer; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; color: var(--text-2); }
+  .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 700; }
+  .lang button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+
+  .banner { border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.9rem; border: 1px solid; }
+  .banner.sim { background: #3a2a0f; border-color: #7a5a1a; color: #ffd58a; }
+  .banner.info { background: #12263d; border-color: #24496f; color: #b9d8ff; }
+
+  .meta { color: var(--text-3); font-size: 0.82rem; margin: -6px 0 14px; }
+
+  /* hero */
+  .hero { border-radius: 22px; padding: 22px; position: relative; overflow: hidden; transition: background .3s; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.14), transparent 55%); pointer-events: none; }
+  .hero .when { font-weight: 700; font-size: 0.95rem; opacity: .85; }
+  .hero .row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .hero .aqi { font-size: clamp(4rem, 18vw, 6.5rem); font-weight: 800; line-height: .9; letter-spacing: -0.04em; direction: ltr; }
+  .hero .aqi small { font-size: 1rem; font-weight: 700; letter-spacing: 0; opacity: .8; margin-inline-start: 6px; }
+  .hero .cat { font-size: 1.35rem; font-weight: 800; }
+  .hero .pm { font-size: 0.95rem; opacity: .9; margin-top: 2px; }
+  .hero .advice { margin-top: 14px; font-size: 1.02rem; font-weight: 600; max-width: 60ch; }
+
+  /* day selector */
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 22px; }
+  .day { all: unset; cursor: pointer; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; min-height: 92px; }
+  .day[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 1px var(--text) inset; }
+  .day:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+  .day .lbl { font-size: 0.82rem; color: var(--text-2); font-weight: 600; }
+  .day .num { font-size: 1.7rem; font-weight: 800; line-height: 1; direction: ltr; text-align: start; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; width: fit-content; }
+
+  section { margin-top: 26px; }
+  h2 { font-size: 1.12rem; margin: 0 0 4px; font-weight: 800; letter-spacing: -0.01em; }
+  .sub { color: var(--text-2); font-size: 0.88rem; margin: 0 0 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 760px) { .grid2 { grid-template-columns: 1.15fr .85fr; } }
+
+  /* drivers */
+  .driver { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .driver:last-child { border-bottom: 0; }
+  .arrow { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; background: var(--surface-2); }
+  .arrow.up { color: #ff8a65; } .arrow.down { color: #5ad1a0; }
+  .driver .name { font-weight: 600; font-size: 0.93rem; }
+  .driver .val { color: var(--text-2); font-size: 0.82rem; direction: ltr; unicode-bidi: isolate; }
+  .driver .share { font-weight: 700; font-size: 0.85rem; color: var(--text-2); direction: ltr; }
+  .bar { height: 4px; background: var(--surface-2); border-radius: 2px; margin-top: 6px; }
+  .bar > i { display: block; height: 100%; border-radius: 2px; background: var(--text-3); }
+
+  .conds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cond { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+  .cond .k { font-size: 0.78rem; color: var(--text-2); }
+  .cond .v { font-size: 1.15rem; font-weight: 800; direction: ltr; text-align: start; }
+  .cond .hint { font-size: 0.75rem; color: var(--text-3); }
+
+  /* charts */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--text-2); margin-bottom: 8px; direction: ltr; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .key { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+  .key.dash { border-top-style: dashed; }
+  .key.band { height: 10px; border: 0; border-radius: 2px; opacity: .35; }
+  .chart { position: relative; direction: ltr; touch-action: pan-y; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { fill: var(--text-3); font-size: 11px; font-family: Manrope, system-ui, sans-serif; }
+  .chart .grid line { stroke: var(--border); stroke-width: 1; }
+  .chart .thr line { stroke: var(--text-3); stroke-dasharray: 2 4; stroke-width: 1; }
+  .chart .thr text { fill: var(--text-2); font-size: 10px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+  .chart .hair { stroke: var(--text-2); stroke-width: 1; }
+  .tip { position: absolute; pointer-events: none; background: #0b0c0f; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; min-width: 150px; box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transition: opacity .1s; z-index: 5; }
+  .tip .d { color: var(--text-2); margin-bottom: 4px; }
+  .tip .r { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+  .tip .r b { color: var(--text); font-size: 0.9rem; }
+  .tip .r span { color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--text-2); font-size: 0.85rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; direction: ltr; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--text-2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+
+  /* stations */
+  .station { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .station:last-child { border-bottom: 0; }
+  .station .nm { font-weight: 600; font-size: 0.92rem; direction: ltr; text-align: start; }
+  .station .sm { font-size: 0.78rem; color: var(--text-3); direction: ltr; text-align: start; }
+  .station .chips { display: flex; gap: 6px; flex-shrink: 0; direction: ltr; }
+  .station .chips .chip { min-width: 40px; justify-content: center; }
+  .station.idle { opacity: .55; }
+
+  /* accuracy */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat { background: var(--surface-2); border-radius: 12px; padding: 12px; }
+  .stat .v { font-size: 1.6rem; font-weight: 800; direction: ltr; text-align: start; }
+  .stat .k { font-size: 0.8rem; color: var(--text-2); }
+  .best { color: var(--text); font-weight: 800; }
+
+  .imp { display: grid; grid-template-columns: minmax(120px, 44%) 1fr 44px; gap: 8px; align-items: center; font-size: 0.86rem; padding: 4px 0; }
+  .imp .b { height: 12px; background: var(--surface-2); border-radius: 0 4px 4px 0; }
+  .imp .b > i { display: block; height: 100%; background: var(--s1); border-radius: 0 4px 4px 0; }
+  .imp .p { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; direction: ltr; }
+
+  .how ol { margin: 0; padding-inline-start: 20px; color: var(--text-2); font-size: 0.92rem; }
+  .how li { margin-bottom: 6px; }
+  .how b { color: var(--text); }
+  footer { margin-top: 32px; color: var(--text-3); font-size: 0.8rem; }
+  footer a { color: var(--text-2); }
+  .empty { text-align: center; padding: 40px 16px; color: var(--text-2); }
+  .scale { display: flex; gap: 3px; margin-top: 12px; direction: ltr; }
+  .scale i { flex: 1; height: 6px; border-radius: 3px; opacity: .35; }
+  .scale i.on { opacity: 1; outline: 2px solid rgba(255,255,255,.9); outline-offset: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1 class="t" data-i="title">SmogCast Lahore</h1>
+      <p class="t" data-i="subtitle">3-day smog forecast with health advice</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ur" aria-pressed="false" style="font-family: var(--ur)">اردو</button>
+    </div>
+  </header>
+
+  <div id="banners"></div>
+  <div class="meta t" id="meta"></div>
+  <main id="app"><div class="empty t" data-i="loading">Loading forecast…</div></main>
+
+  <footer class="t">
+    <p data-i="disclaimer">Not an official warning. Follow Punjab EPD and government advisories.</p>
+    <p class="ltr">Built by Muhammad Umair · <a href="https://github.com/Omair446">GitHub</a> ·
+      Data: OpenAQ, Copernicus CAMS &amp; weather via Open-Meteo.com (CC BY 4.0), NASA FIRMS</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const I18N = {
+  en: {
+    title: "SmogCast Lahore", subtitle: "3-day smog forecast with health advice", loading: "Loading forecast…",
+    sim: "Demo with SIMULATED data - this is not a real forecast.",
+    camsMode: "The machine-learning model is not trained yet, so this shows the raw CAMS model forecast. Run the \u201cTrain model\u201d workflow.",
+    issued: "Forecast for", updated: "updated", trained: "model trained",
+    likely: "likely", next3: "Next 3 days",
+    why: "Why this forecast", whySub: "The biggest reasons the model gave this number (SHAP values).",
+    up: "raises smog", down: "lowers smog",
+    conds: "Conditions", wind: "Wind", windHint: "below 2 m/s traps smog", mix: "Mixing height", mixHint: "low = smog trapped near the ground",
+    rain: "Rain", rainHint: "rain washes particles out", hum: "Humidity", fires: "Crop fires yesterday (Punjab)", firesHint: "east / west of Lahore",
+    trend: "Last 3 weeks and forecast", trendSub: "City median PM2.5 (µg/m³). Dashed lines mark the Unhealthy, Very Unhealthy and Hazardous levels.",
+    measured: "Measured", forecast: "SmogCast forecast", cams: "CAMS model", range: "80% range",
+    table: "Show data table", stations: "Stations", stationsSub: "Latest reading and the forecast AQI for today, tomorrow and the day after.",
+    lastReading: "last reading", noReading: "no recent reading",
+    accuracy: "How accurate is it?",
+    accSub: "Tested on the most recent 12 months, which the model never saw during training. MAE = average error in µg/m³ (lower is better).",
+    accTomorrow: "Tomorrow's forecast: average error", betterCams: "better than the CAMS model alone", betterPersist: "better than \u201csame as yesterday\u201d",
+    catAcc: "days with the right AQI category", rangeHit: "of real values fell inside the 80% range",
+    live: "Live score (last 30 days of published forecasts)", liveNone: "The live score appears once published forecasts can be checked against real readings.",
+    backtest: "Test year: forecast vs reality (tomorrow's forecast)", importance: "What drives Lahore's smog", impSub: "Share of the model's decisions each input accounts for (tomorrow's model).",
+    how: "How it works", disclaimer: "Not an official warning. Follow Punjab EPD and government advisories.",
+    empty: "No forecast yet. In GitHub, open Actions \u2192 \u201cTrain model\u201d \u2192 Run workflow.",
+    day: "Day", model: "SmogCast", camsFix: "CAMS + bias fix", persist: "Same as yesterday", catAccS: "Category", rangeS: "80% range",
+    today: "Today", tomorrow: "Tomorrow", dayAfter: "Day after", date: "Date"
+  },
+  ur: {
+    title: "اسموگ کاسٹ لاہور", subtitle: "تین دن کی اسموگ کی پیشگوئی اور صحت کے مشورے", loading: "پیشگوئی لوڈ ہو رہی ہے…",
+    sim: "یہ نقلی (سیمولیٹڈ) ڈیٹا کے ساتھ ڈیمو ہے — یہ اصل پیشگوئی نہیں۔",
+    camsMode: "مشین لرننگ ماڈل ابھی تربیت یافتہ نہیں، اس لیے CAMS ماڈل کی خام پیشگوئی دکھائی جا رہی ہے۔",
+    issued: "پیشگوئی برائے", updated: "اپ ڈیٹ", trained: "ماڈل کی تربیت",
+    likely: "ممکنہ حد", next3: "اگلے تین دن",
+    why: "یہ پیشگوئی کیوں", whySub: "وہ بڑی وجوہات جن کی بنا پر ماڈل نے یہ عدد دیا۔",
+    up: "اسموگ بڑھاتا ہے", down: "اسموگ کم کرتا ہے",
+    conds: "حالات", wind: "ہوا", windHint: "2 میٹر فی سیکنڈ سے کم ہوا اسموگ روکتی ہے", mix: "ہوا کے پھیلاؤ کی اونچائی", mixHint: "کم اونچائی = اسموگ زمین کے قریب",
+    rain: "بارش", rainHint: "بارش ذرات کو صاف کرتی ہے", hum: "نمی", fires: "کل پنجاب میں فصلوں کی آگ", firesHint: "لاہور کے مشرق / مغرب",
+    trend: "پچھلے تین ہفتے اور پیشگوئی", trendSub: "شہر کی اوسط PM2.5۔ نقطہ دار لکیریں مضرِ صحت، انتہائی مضر اور خطرناک سطحیں ہیں۔",
+    measured: "پیمائش", forecast: "اسموگ کاسٹ پیشگوئی", cams: "CAMS ماڈل", range: "80% حد",
+    table: "ڈیٹا ٹیبل دکھائیں", stations: "اسٹیشن", stationsSub: "آخری ریڈنگ اور آج، کل اور پرسوں کا متوقع AQI۔",
+    lastReading: "آخری ریڈنگ", noReading: "حالیہ ریڈنگ نہیں",
+    accuracy: "یہ کتنی درست ہے؟",
+    accSub: "آخری 12 مہینوں پر جانچ، جو ماڈل نے تربیت میں کبھی نہیں دیکھے۔ MAE = اوسط غلطی (کم بہتر ہے)۔",
+    accTomorrow: "کل کی پیشگوئی: اوسط غلطی", betterCams: "صرف CAMS ماڈل سے بہتر", betterPersist: "«کل جیسا» اندازے سے بہتر",
+    catAcc: "دنوں میں AQI درجہ درست", rangeHit: "اصل قدریں 80% حد کے اندر",
+    live: "براہِ راست اسکور (پچھلے 30 دن)", liveNone: "شائع شدہ پیشگوئیوں کی اصل ریڈنگ سے جانچ کے بعد یہ اسکور نظر آئے گا۔",
+    backtest: "جانچ کا سال: پیشگوئی بمقابلہ حقیقت", importance: "لاہور کی اسموگ کی وجوہات", impSub: "ہر عنصر کا ماڈل کے فیصلوں میں حصہ۔",
+    how: "یہ کیسے کام کرتا ہے", disclaimer: "یہ سرکاری انتباہ نہیں۔ پنجاب ای پی ڈی اور حکومتی ہدایات پر عمل کریں۔",
+    empty: "ابھی کوئی پیشگوئی نہیں۔ GitHub میں Actions کھولیں اور «Train model» چلائیں۔",
+    day: "دن", model: "اسموگ کاسٹ", camsFix: "CAMS + درستگی", persist: "کل جیسا", catAccS: "درجہ", rangeS: "80% حد",
+    today: "آج", tomorrow: "کل", dayAfter: "پرسوں", date: "تاریخ"
+  }
+};
+const SCALE = [["good","#00e400"],["moderate","#ffff00"],["unhealthy_sensitive","#ff7e00"],["unhealthy","#ff0000"],["very_unhealthy","#8f3f97"],["hazardous","#7e0023"]];
+const DARK_TEXT = new Set(["good", "moderate", "unhealthy_sensitive"]);
+const state = { lang: "en", day: 0, f: null, m: null, bt: null };
+let LS = null; try { LS = window.localStorage; state.lang = LS.getItem("smog-lang") || "en"; } catch (e) { LS = null; }
+
+const t = k => (I18N[state.lang][k] ?? I18N.en[k] ?? k);
+const $ = (sel, root = document) => root.querySelector(sel);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null) continue;
+    if (k === "class") n.className = v; else if (k === "style") n.style.cssText = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return n;
+}
+const fmt = (v, d = 0) => v == null ? "–" : Number(v).toFixed(d);
+const aqiText = d => d.beyond_index ? "500+" : String(d.aqi);
+const catName = d => state.lang === "ur" ? d.category_ur : d.category_en;
+const fgFor = cat => DARK_TEXT.has(cat) ? "#111" : "#fff";
+function chip(text, cat, color) { return el("span", { class: "chip", style: `background:${color};color:${fgFor(cat)}` }, text); }
+function dateLabel(s, opts = { day: "numeric", month: "short" }) {
+  const d = new Date(s + "T12:00:00");
+  return d.toLocaleDateString(state.lang === "ur" ? "ur-PK" : "en-GB", opts);
+}
+
+async function getJSON(path) {
+  try { const r = await fetch(`${path}?v=${Date.now()}`); return r.ok ? r.json() : null; } catch (e) { return null; }
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  try { LS && LS.setItem("smog-lang", lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("[data-i]").forEach(n => { n.textContent = t(n.dataset.i); });
+  render();
+}
+
+// ------------------------------------------------------------------ chart
+function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p; return 10 * p; }
+function lineChart(host, cfg) {
+  host.textContent = "";
+  const W = Math.max(300, host.clientWidth || 340), H = (cfg.height || 230) + (W > 600 ? 70 : 0);
+  const m = { l: 38, r: 10, t: 10, b: 24 };
+  const n = cfg.x.length, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const vals = [];
+  cfg.series.forEach(s => s.values.forEach(v => v != null && vals.push(v)));
+  if (cfg.band) cfg.band.hi.forEach(v => v != null && vals.push(v));
+  const yMax = niceMax(Math.max(60, ...vals) * 1.05);
+  const X = i => m.l + (n === 1 ? iw / 2 : (i / (n - 1)) * iw);
+  const Y = v => m.t + ih - (v / yMax) * ih;
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": cfg.label || "chart" });
+
+  const grid = s("g", { class: "grid" });
+  for (let k = 0; k <= 4; k++) {
+    const v = (yMax / 4) * k, y = Y(v);
+    grid.append(s("line", { x1: m.l, x2: W - m.r, y1: y, y2: y }));
+    const tx = s("text", { x: m.l - 6, y: y + 4, "text-anchor": "end" }); tx.textContent = Math.round(v); grid.append(tx);
+  }
+  svg.append(grid);
+  const thr = s("g", { class: "thr" });
+  let lastLabelY = Infinity;
+  (cfg.thresholds || []).forEach(th => {
+    if (th.y > yMax) return;
+    const y = Y(th.y);
+    thr.append(s("line", { x1: m.l, x2: W - m.r, y1: y, y2: y }));
+    if (lastLabelY - y < 16) return;  // too close to the label below: keep the line, skip the text
+    const tx = s("text", { x: m.l + 4, y: y - 3, "text-anchor": "start" }); tx.textContent = th.label; thr.append(tx);
+    lastLabelY = y;
+  });
+  svg.append(thr);
+
+  const ticks = cfg.xTicks || Math.min(6, n);
+  for (let k = 0; k < ticks; k++) {
+    const i = Math.round((k / (ticks - 1 || 1)) * (n - 1));
+    const tx = s("text", { x: X(i), y: H - 6, "text-anchor": k === 0 ? "start" : k === ticks - 1 ? "end" : "middle" });
+    tx.textContent = cfg.fmtX(cfg.x[i]); svg.append(tx);
+  }
+
+  if (cfg.band) {
+    const pts = [], back = [];
+    cfg.band.lo.forEach((lo, i) => { const hi = cfg.band.hi[i]; if (lo != null && hi != null) { pts.push(`${X(i)},${Y(hi)}`); back.unshift(`${X(i)},${Y(lo)}`); } });
+    if (pts.length) svg.append(s("polygon", { points: pts.concat(back).join(" "), fill: cfg.band.color, "fill-opacity": 0.22 }));
+  }
+  cfg.series.forEach(se => {
+    let d = "", pen = false;
+    se.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; pen = true; });
+    if (d) svg.append(s("path", { d, fill: "none", stroke: se.color, "stroke-width": se.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": se.dash ? "5 4" : "none" }));
+    if (se.markers) se.values.forEach((v, i) => { if (v != null) svg.append(s("circle", { cx: X(i), cy: Y(v), r: 4.5, fill: se.color, stroke: "var(--surface)", "stroke-width": 2 })); });
+  });
+
+  const hair = s("line", { class: "hair", y1: m.t, y2: m.t + ih, opacity: 0 });
+  svg.append(hair);
+  const hit = s("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent", tabindex: 0 });
+  svg.append(hit);
+  host.append(svg);
+  const tip = el("div", { class: "tip", role: "status" });
+  host.append(tip);
+
+  function show(i) {
+    const scale = host.clientWidth / W;
+    hair.setAttribute("x1", X(i)); hair.setAttribute("x2", X(i)); hair.setAttribute("opacity", 1);
+    tip.textContent = "";
+    tip.append(el("div", { class: "d" }, cfg.fmtTip ? cfg.fmtTip(cfg.x[i]) : cfg.x[i]));
+    cfg.series.forEach(se => {
+      const v = se.values[i]; if (v == null) return;
+      tip.append(el("div", { class: "r" }, el("span", {}, el("i", { class: "key" + (se.dash ? " dash" : ""), style: `border-color:${se.color}` }), se.name), el("b", {}, `${fmt(v)}`)));
+    });
+    if (cfg.band && cfg.band.lo[i] != null) tip.append(el("div", { class: "r" }, el("span", {}, cfg.band.name), el("b", {}, `${fmt(cfg.band.lo[i])}–${fmt(cfg.band.hi[i])}`)));
+    tip.style.opacity = 1;
+    const px = X(i) * scale, tw = tip.offsetWidth;
+    tip.style.left = `${Math.min(Math.max(0, px - tw / 2), host.clientWidth - tw)}px`;
+    tip.style.top = `${-8 - tip.offsetHeight + m.t * scale}px`;
+  }
+  const hide = () => { hair.setAttribute("opacity", 0); tip.style.opacity = 0; };
+  let cur = n - 1;
+  hit.addEventListener("pointermove", e => {
+    const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) / (r.width / W);
+    cur = Math.max(0, Math.min(n - 1, Math.round(((x - m.l) / iw) * (n - 1)))); show(cur);
+  });
+  hit.addEventListener("pointerleave", hide);
+  hit.addEventListener("blur", hide);
+  hit.addEventListener("focus", () => show(cur));
+  hit.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") cur = Math.max(0, cur - 1); else if (e.key === "ArrowRight") cur = Math.min(n - 1, cur + 1); else return;
+    e.preventDefault(); show(cur);
+  });
+}
+function legend(items) {
+  return el("div", { class: "legend" }, items.map(it => el("span", {}, el("i", { class: "key" + (it.dash ? " dash" : "") + (it.band ? " band" : ""), style: it.band ? `background:${it.color}` : `border-color:${it.color}` }), it.name)));
+}
+function dataTable(headers, rows) {
+  return el("details", {}, el("summary", { class: "t" }, t("table")),
+    el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, headers.map((h, i) => el("th", { class: i ? "num" : null }, h)))),
+      el("tbody", {}, rows.map(r => el("tr", {}, r.map((c, i) => el("td", { class: i ? "num" : null }, c ?? "–"))))))));
+}
+
+// ------------------------------------------------------------------ sections
+function heroSection(f) {
+  const d = f.days[state.day] || f.days[0];
+  const fg = fgFor(d.category);
+  return el("div", { class: "hero", style: `background:${d.color};color:${fg}` },
+    el("div", { class: "when t" }, `${state.lang === "ur" ? d.label_ur : d.label_en} · ${dateLabel(d.date, { weekday: "long", day: "numeric", month: "long" })}`),
+    el("div", { class: "row" },
+      el("div", { class: "aqi" }, aqiText(d), el("small", {}, "AQI")),
+      el("div", {}, el("div", { class: "cat t" }, catName(d)),
+        el("div", { class: "pm" }, el("bdi", { dir: "ltr" }, `PM2.5 ${fmt(d.pm25)} µg/m³`),
+          d.pm25_low != null ? [" · ", el("span", { class: "t" }, t("likely")), " ", el("bdi", { dir: "ltr" }, `${fmt(d.pm25_low)}–${fmt(d.pm25_high)}`)] : null))),
+    el("div", { class: "advice t" }, state.lang === "ur" ? d.advice_ur : d.advice_en),
+    el("div", { class: "scale", "aria-hidden": "true" }, SCALE.map(([k, c]) => el("i", { class: k === d.category ? "on" : null, style: `background:${c}` }))));
+}
+function daysSection(f) {
+  return el("div", { class: "days", role: "group", "aria-label": t("next3") }, f.days.map((d, i) =>
+    el("button", { class: "day", type: "button", "aria-pressed": String(i === state.day), onclick: () => { state.day = i; render(); } },
+      el("span", { class: "lbl t" }, `${state.lang === "ur" ? d.label_ur : d.label_en} · ${dateLabel(d.date, { day: "numeric", month: "short" })}`),
+      el("span", { class: "num" }, aqiText(d)),
+      chip(catName(d), d.category, d.color))));
+}
+function whySection(f) {
+  const d = f.days[state.day] || f.days[0];
+  const drivers = (f.drivers || {})[String(d.h)] || [];
+  const wx = (f.weather || []).find(w => w.h === d.h) || {};
+  const card1 = el("div", { class: "card" }, el("h2", { class: "t" }, t("why")), el("p", { class: "sub t" }, t("whySub")));
+  if (!drivers.length) card1.append(el("p", { class: "sub t" }, "–"));
+  drivers.forEach(r => card1.append(el("div", { class: "driver" },
+    el("div", { class: `arrow ${r.direction}`, "aria-hidden": "true" }, r.direction === "up" ? "↑" : "↓"),
+    el("div", {}, el("div", { class: "name t" }, state.lang === "ur" ? r.label_ur : r.label_en),
+      el("div", { class: "val" }, [r.value_text, t(r.direction)].filter(Boolean).join(" · ")),
+      el("div", { class: "bar" }, el("i", { style: `width:${Math.min(100, r.share_pct)}%` }))),
+    el("div", { class: "share" }, `${fmt(r.share_pct)}%`))));
+  const fy = f.fires_yesterday;
+  const conds = el("div", { class: "conds" },
+    cond(t("wind"), wx.wind_ms != null ? `${fmt(wx.wind_ms, 1)} m/s` : "–", t("windHint")),
+    cond(t("mix"), wx.mixing_height_m != null ? `${fmt(wx.mixing_height_m)} m` : "–", t("mixHint")),
+    cond(t("rain"), wx.rain_mm != null ? `${fmt(wx.rain_mm, 1)} mm` : "–", t("rainHint")),
+    cond(t("hum"), wx.humidity_pct != null ? `${fmt(wx.humidity_pct)}%` : "–", ""),
+    fy ? el("div", { class: "cond", style: "grid-column: 1 / -1" }, el("div", { class: "k t" }, t("fires")),
+      el("div", { class: "v" }, `${fy.total}`), el("div", { class: "hint t" }, `${t("firesHint")}: ${fy.east} / ${fy.west}`)) : null);
+  const card2 = el("div", { class: "card" }, el("h2", { class: "t" }, t("conds")), el("p", { class: "sub t" }, dateLabel(d.date, { weekday: "long", day: "numeric", month: "short" })), conds);
+  return el("section", {}, el("div", { class: "grid2" }, card1, card2));
+}
+function cond(k, v, hint) { return el("div", { class: "cond" }, el("div", { class: "k t" }, k), el("div", { class: "v" }, v), hint ? el("div", { class: "hint t" }, hint) : null); }
+
+function trendSection(f) {
+  const x = f.recent.map(r => r.date).concat(f.days.map(d => d.date));
+  const nr = f.recent.length;
+  const measured = f.recent.map(r => r.obs).concat(f.days.map(() => null));
+  const cams = f.recent.map(r => r.cams).concat(f.days.map(d => d.cams_pm25));
+  const fc = f.recent.map(() => null).concat(f.days.map(d => d.pm25));
+  const band = { name: t("range"), color: "var(--s2)", lo: f.recent.map(() => null).concat(f.days.map(d => d.pm25_low)), hi: f.recent.map(() => null).concat(f.days.map(d => d.pm25_high)) };
+  const hasBand = f.days.some(d => d.pm25_low != null);
+  const series = [{ name: t("measured"), color: "var(--s1)", values: measured },
+                  { name: t("forecast"), color: "var(--s2)", values: fc, markers: true },
+                  { name: t("cams"), color: "var(--s3)", values: cams, dash: true, width: 1.5 }];
+  const host = el("div", { class: "chart" });
+  const sec = el("section", {}, el("div", { class: "card" },
+    el("h2", { class: "t" }, t("trend")), el("p", { class: "sub t" }, t("trendSub")),
+    legend([{ name: t("measured"), color: "var(--s1)" }, { name: t("forecast"), color: "var(--s2)" }, { name: t("cams"), color: "var(--s3)", dash: true }].concat(hasBand ? [{ name: t("range"), color: "var(--s2)", band: true }] : [])),
+    host,
+    dataTable([t("date"), t("measured"), t("forecast"), t("range"), t("cams")],
+      x.map((d, i) => [d, fmt(measured[i]), i >= nr ? fmt(fc[i]) : null, i >= nr && band.lo[i] != null ? `${fmt(band.lo[i])}–${fmt(band.hi[i])}` : null, fmt(cams[i])]))));
+  requestAnimationFrame(() => lineChart(host, {
+    x, series, band: hasBand ? band : null, label: t("trend"), xTicks: 5,
+    thresholds: [{ y: 55.5, label: "Unhealthy" }, { y: 125.5, label: "Very unhealthy" }, { y: 225.5, label: "Hazardous" }],
+    fmtX: d => dateLabel(d), fmtTip: d => dateLabel(d, { weekday: "short", day: "numeric", month: "short" })
+  }));
+  return sec;
+}
+
+function stationsSection(f) {
+  if (!f.sites || !f.sites.length) return null;
+  const card = el("div", { class: "card" }, el("h2", { class: "t" }, t("stations")), el("p", { class: "sub t" }, t("stationsSub")));
+  f.sites.forEach(s => {
+    const active = s.days.some(d => d.active);
+    const lr = s.last_reading;
+    card.append(el("div", { class: "station" + (active ? "" : " idle") },
+      el("div", {}, el("div", { class: "nm" }, s.name),
+        el("div", { class: "sm" }, lr ? `${t("lastReading")}: ${fmt(lr.pm25)} µg/m³ · ${dateLabel(lr.date)}` : t("noReading"),
+          s.provider ? ` · ${s.provider}` : "")),
+      el("div", { class: "chips" }, s.days.map(d => chip(d.pm25 > 325.4 ? "500+" : String(d.aqi), d.category, d.color)))));
+  });
+  return el("section", {}, card);
+}
+
+function accuracySection(f, m, bt) {
+  if (!m || !m.horizons) return null;
+  const h1 = m.horizons["1"] || m.horizons[Object.keys(m.horizons)[0]];
+  if (!h1 || !h1.model) return null;
+  const pct = v => `${Math.round(v * 100)}%`;
+  const card = el("div", { class: "card" }, el("h2", { class: "t" }, t("accuracy")), el("p", { class: "sub t" }, t("accSub")));
+  if (m.simulated) card.append(el("div", { class: "banner sim t" }, t("sim")));
+  card.append(el("div", { class: "stats" },
+    stat(`${fmt(h1.model.mae)}`, `${t("accTomorrow")} (µg/m³)`),
+    stat(pct(h1.skill_vs_cams_raw), t("betterCams")),
+    stat(pct(h1.skill_vs_persistence), t("betterPersist")),
+    stat(pct(h1.model.category_accuracy), t("catAcc")),
+    stat(pct(h1.interval_coverage), t("rangeHit"))));
+  const names = { "0": t("today"), "1": t("tomorrow"), "2": t("dayAfter") };
+  const rows = Object.entries(m.horizons).filter(([, r]) => r.model).map(([h, r]) => {
+    const maes = [r.model.mae, r.cams_bias.mae, r.cams_raw.mae, r.persistence.mae];
+    const best = Math.min(...maes);
+    return [names[h] || h, ...maes.map(v => v === best ? el("span", { class: "best" }, fmt(v, 1)) : fmt(v, 1)), pct(r.model.category_accuracy), pct(r.interval_coverage)];
+  });
+  card.append(el("div", { class: "scroll" }, el("table", {},
+    el("thead", {}, el("tr", {}, [t("day"), `${t("model")} MAE`, t("camsFix"), t("cams"), t("persist"), t("catAccS"), t("rangeS")].map((h, i) => el("th", { class: i ? "num" : null }, h)))),
+    el("tbody", {}, rows.map(r => el("tr", {}, r.map((c, i) => el("td", { class: i ? "num" : null }, c))))))));
+
+  const live = f && f.live_scorecard && f.live_scorecard["1"];
+  card.append(el("p", { class: "sub t", style: "margin-top:12px" }, live
+    ? `${t("live")}: MAE ${fmt(live.mae, 1)} µg/m³ · ${pct(live.category_hits)} ${t("catAcc")} · n=${live.n}`
+    : t("liveNone")));
+
+  if (bt && bt.series && bt.series.length) {
+    const host = el("div", { class: "chart" });
+    const x = bt.series.map(r => r.date);
+    card.append(el("h2", { class: "t", style: "margin-top:18px;font-size:1rem" }, t("backtest")),
+      legend([{ name: t("measured"), color: "var(--s1)" }, { name: t("forecast"), color: "var(--s2)" }, { name: t("cams"), color: "var(--s3)", dash: true }]),
+      host,
+      dataTable([t("date"), t("measured"), t("forecast"), t("cams")], bt.series.map(r => [r.date, fmt(r.actual), fmt(r.model), fmt(r.cams)])));
+    requestAnimationFrame(() => lineChart(host, {
+      x, label: t("backtest"), height: 210, xTicks: 5,
+      series: [{ name: t("measured"), color: "var(--s1)", values: bt.series.map(r => r.actual), width: 1.5 },
+               { name: t("forecast"), color: "var(--s2)", values: bt.series.map(r => r.model), width: 1.5 },
+               { name: t("cams"), color: "var(--s3)", values: bt.series.map(r => r.cams), width: 1.25, dash: true }],
+      thresholds: [{ y: 125.5, label: "Very unhealthy" }],
+      fmtX: d => dateLabel(d, { month: "short", year: "2-digit" }), fmtTip: d => dateLabel(d, { day: "numeric", month: "short", year: "numeric" })
+    }));
+  }
+  return el("section", {}, card);
+}
+function stat(v, k) { return el("div", { class: "stat" }, el("div", { class: "v" }, v), el("div", { class: "k t" }, k)); }
+
+function importanceSection(m) {
+  if (!m || !m.importance || !m.importance.length) return null;
+  const top = m.importance.slice(0, 8), max = top[0].gain_pct;
+  return el("section", {}, el("div", { class: "card" }, el("h2", { class: "t" }, t("importance")), el("p", { class: "sub t" }, t("impSub")),
+    top.map(r => el("div", { class: "imp ltr" }, el("span", {}, r.label), el("div", { class: "b" }, el("i", { style: `width:${(100 * r.gain_pct / max).toFixed(1)}%` })), el("span", { class: "p" }, `${fmt(r.gain_pct, 1)}%`)))));
+}
+
+function howSection() {
+  const steps = state.lang === "ur" ? [
+    ["ڈیٹا:", " لاہور کے زمینی سینسر (OpenAQ)، CAMS فضائی ماڈل اور موسم (Open-Meteo)، اور سیٹلائٹ سے فصلوں کی آگ (NASA FIRMS)۔"],
+    ["ماڈل:", " LightGBM ہر اسٹیشن کے لیے آج، کل اور پرسوں کی PM2.5 کی پیشگوئی کرتا ہے اور CAMS کی غلطیاں درست کرتا ہے۔"],
+    ["حد:", " 80% حد کو conformal prediction سے کیلیبریٹ کیا جاتا ہے۔"],
+    ["خودکار:", " GitHub Actions ہر صبح پیشگوئی اور ہر ہفتے ماڈل کی تربیت کرتا ہے، اور خطرناک دنوں پر ٹیلیگرام الرٹ بھیجتا ہے۔"],
+  ] : [
+    ["Data:", " ground sensors in Lahore (OpenAQ), the CAMS air-quality model and weather forecasts (Open-Meteo), and satellite-detected crop fires across Punjab (NASA FIRMS)."],
+    ["Model:", " LightGBM predicts each station's PM2.5 for today, tomorrow and the day after, learning to correct the CAMS model's errors from wind, mixing height, rain, fires and recent readings."],
+    ["Range:", " the 80% range comes from quantile models calibrated with conformal prediction, so it really holds about 80% of outcomes."],
+    ["Automatic:", " GitHub Actions makes a new forecast every morning, retrains weekly, checks old forecasts against real readings, and can send Telegram alerts on bad days."],
+  ];
+  return el("section", { class: "how" }, el("div", { class: "card" }, el("h2", { class: "t" }, t("how")),
+    el("ol", { class: "t" }, steps.map(([b, s]) => el("li", {}, el("b", {}, b), s)))));
+}
+
+function render() {
+  const app = $("#app"), f = state.f;
+  const banners = $("#banners"); banners.textContent = "";
+  app.textContent = "";
+  if (!f || !f.days || !f.days.length) { app.append(el("div", { class: "empty card t" }, t("empty"))); return; }
+  if (f.simulated) banners.append(el("div", { class: "banner sim t" }, t("sim")));
+  if (f.mode === "cams_raw") banners.append(el("div", { class: "banner info t" }, t("camsMode")));
+  const gen = new Date(f.generated_at);
+  $("#meta").textContent = `${t("issued")} ${dateLabel(f.issued_for, { day: "numeric", month: "long", year: "numeric" })} · ${t("updated")} ${gen.toLocaleString(state.lang === "ur" ? "ur-PK" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}`;
+  if (state.day >= f.days.length) state.day = 0;
+  app.append(heroSection(f), daysSection(f), whySection(f), trendSection(f),
+    stationsSection(f) || "", accuracySection(f, state.m, state.bt) || "", importanceSection(state.m) || "", howSection());
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let rz, lastW = window.innerWidth;
+window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; render(); } }, 200); });
+(async () => {
+  const [f, m, bt] = await Promise.all([getJSON("data/forecast.json"), getJSON("data/metrics.json"), getJSON("data/backtest.json")]);
+  Object.assign(state, { f, m, bt });
+  setLang(state.lang);
+})();
+</script>
+</body>
+</html>
