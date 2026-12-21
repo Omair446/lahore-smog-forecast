@@ -1,6 +1,6 @@
 # Model card - SmogCast Lahore
 
-Trained: 2026-12-20T10:46:04+00:00  
+Trained: 2026-12-21T00:32:43+00:00  
 Data: 2022-08-05 to 2026-12-19, 15 stations, 23523 examples  
 Test period (never used for training): 2025-12-20 to 2026-12-19
 
