@@ -1,29 +1,29 @@
 # Model card - SmogCast Lahore
 
-Trained: 2026-12-21T00:32:43+00:00  
-Data: 2022-08-05 to 2026-12-19, 15 stations, 23523 examples  
-Test period (never used for training): 2025-12-20 to 2026-12-19
+Trained: 2026-12-28T01:03:39+00:00  
+Data: 2022-08-05 to 2026-12-27, 15 stations, 23547 examples  
+Test period (never used for training): 2025-12-28 to 2026-12-27
 
 ## Accuracy on the test year (PM2.5, µg/m³ - lower MAE is better)
 
 | Day | Model MAE | Persistence | CAMS raw | CAMS + bias fix | Winter MAE | Category acc. | 80% range hit rate |
 |---|---|---|---|---|---|---|---|
-| Today | **20.23** | 23.54 | 42.47 | 24.25 | 39.45 | 64% | 67% |
-| Tomorrow | **23.16** | 29.95 | 42.47 | 25.9 | 46.83 | 61% | 65% |
-| Day after | **24.23** | 33.02 | 42.47 | 26.74 | 49.29 | 59% | 68% |
+| Today | **20.35** | 22.79 | 40.2 | 24.02 | 42.05 | 63% | 64% |
+| Tomorrow | **23.09** | 28.96 | 40.2 | 25.7 | 49.02 | 59% | 64% |
+| Day after | **23.79** | 31.92 | 40.2 | 26.55 | 49.82 | 59% | 62% |
 
 ## Most important inputs (tomorrow's model)
 
-1. Season - 60.3%
-2. Last week's average smog - 8.2%
+1. Season - 61.3%
+2. Last week's average smog - 8.0%
 3. Last week's worst day - 7.1%
-4. CAMS air-quality model forecast - 6.0%
-5. CAMS worst-hour forecast - 3.0%
+4. CAMS air-quality model forecast - 6.2%
+5. CAMS worst-hour forecast - 2.6%
 6. Wind speed - 2.4%
 7. Recent CAMS error at this station - 2.0%
-8. Station location - 1.7%
-9. Desert dust forecast - 1.4%
-10. Mixing height (how high smog can spread) - 1.3%
+8. Mixing height (how high smog can spread) - 1.7%
+9. Station location - 1.7%
+10. Desert dust forecast - 1.3%
 
 ## Known limits
 
