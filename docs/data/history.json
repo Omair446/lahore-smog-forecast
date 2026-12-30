@@ -261,7 +261,7 @@
   "high": 286.2,
   "mode": "ml",
   "simulated": false,
-  "actual": null
+  "actual": 238.0
  },
  {
   "issued": "2026-12-28",
@@ -283,7 +283,7 @@
   "high": 271.2,
   "mode": "ml",
   "simulated": false,
-  "actual": null
+  "actual": 238.0
  },
  {
   "issued": "2026-12-28",
@@ -305,7 +305,7 @@
   "high": 262.1,
   "mode": "ml",
   "simulated": false,
-  "actual": null
+  "actual": 238.0
  },
  {
   "issued": "2026-12-29",
@@ -325,6 +325,39 @@
   "pm25": 215.7,
   "low": 183.1,
   "high": 279.2,
+  "mode": "ml",
+  "simulated": false,
+  "actual": null
+ },
+ {
+  "issued": "2026-12-30",
+  "target": "2026-12-30",
+  "h": 0,
+  "pm25": 168.4,
+  "low": 142.2,
+  "high": 242.3,
+  "mode": "ml",
+  "simulated": false,
+  "actual": null
+ },
+ {
+  "issued": "2026-12-30",
+  "target": "2026-12-31",
+  "h": 1,
+  "pm25": 205.5,
+  "low": 169.5,
+  "high": 241.4,
+  "mode": "ml",
+  "simulated": false,
+  "actual": null
+ },
+ {
+  "issued": "2026-12-30",
+  "target": "2027-01-01",
+  "h": 2,
+  "pm25": 256.0,
+  "low": 214.6,
+  "high": 305.0,
   "mode": "ml",
   "simulated": false,
   "actual": null
