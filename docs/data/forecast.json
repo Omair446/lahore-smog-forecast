@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T07:34:43+00:00",
-  "issued_for": "2027-01-01",
+  "generated_at": "2027-01-02T07:00:40+00:00",
+  "issued_for": "2027-01-02",
   "mode": "ml",
   "simulated": false,
   "city": {
@@ -14,29 +14,29 @@
   "days": [
     {
       "h": 0,
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "label_en": "Today",
       "label_ur": "آج",
-      "pm25": 293.3,
-      "aqi": 436,
-      "beyond_index": false,
+      "pm25": 327.8,
+      "aqi": 500,
+      "beyond_index": true,
       "category": "hazardous",
       "category_en": "Hazardous",
       "category_ur": "خطرناک",
       "color": "#7e0023",
       "advice_en": "Health emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
       "advice_ur": "صحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔",
-      "pm25_low": 257.2,
-      "pm25_high": 302.0,
-      "cams_pm25": 107.8
+      "pm25_low": 267.3,
+      "pm25_high": 362.1,
+      "cams_pm25": 143.9
     },
     {
       "h": 1,
-      "date": "2027-01-02",
+      "date": "2027-01-03",
       "label_en": "Tomorrow",
       "label_ur": "کل",
-      "pm25": 299.1,
-      "aqi": 447,
+      "pm25": 271.4,
+      "aqi": 392,
       "beyond_index": false,
       "category": "hazardous",
       "category_en": "Hazardous",
@@ -44,17 +44,17 @@
       "color": "#7e0023",
       "advice_en": "Health emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
       "advice_ur": "صحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔",
-      "pm25_low": 253.8,
-      "pm25_high": 330.2,
-      "cams_pm25": 143.0
+      "pm25_low": 227.3,
+      "pm25_high": 310.1,
+      "cams_pm25": 111.3
     },
     {
       "h": 2,
-      "date": "2027-01-03",
+      "date": "2027-01-04",
       "label_en": "Day after",
       "label_ur": "پرسوں",
-      "pm25": 280.1,
-      "aqi": 410,
+      "pm25": 239.7,
+      "aqi": 329,
       "beyond_index": false,
       "category": "hazardous",
       "category_en": "Hazardous",
@@ -62,9 +62,9 @@
       "color": "#7e0023",
       "advice_en": "Health emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
       "advice_ur": "صحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔",
-      "pm25_low": 230.2,
-      "pm25_high": 321.3,
-      "cams_pm25": 185.6
+      "pm25_low": 171.6,
+      "pm25_high": 292.4,
+      "cams_pm25": 123.7
     }
   ],
   "drivers": {
@@ -74,7 +74,7 @@
         "label_en": "Time of year",
         "label_ur": "موسم",
         "direction": "up",
-        "share_pct": 42.1,
+        "share_pct": 40.1,
         "value_text": null
       },
       {
@@ -82,24 +82,24 @@
         "label_en": "Yesterday's smog level",
         "label_ur": "کل کی اسموگ",
         "direction": "up",
-        "share_pct": 11.4,
-        "value_text": "311 µg/m³"
+        "share_pct": 10.9,
+        "value_text": "365 µg/m³"
       },
       {
         "feature": "cams_pm25_t",
         "label_en": "CAMS air-quality model forecast",
         "label_ur": "فضائی معیار کے ماڈل کی پیشگوئی",
         "direction": "up",
-        "share_pct": 7.8,
-        "value_text": "108 µg/m³"
+        "share_pct": 10.1,
+        "value_text": "144 µg/m³"
       },
       {
         "feature": "blh_mean_t",
         "label_en": "Mixing height (how high smog can spread)",
         "label_ur": "ہوا کے پھیلاؤ کی اونچائی",
         "direction": "up",
-        "share_pct": 7.5,
-        "value_text": "118 m"
+        "share_pct": 6.7,
+        "value_text": "67 m"
       }
     ],
     "1": [
@@ -108,7 +108,7 @@
         "label_en": "Time of year",
         "label_ur": "موسم",
         "direction": "up",
-        "share_pct": 46.5,
+        "share_pct": 49.9,
         "value_text": null
       },
       {
@@ -116,24 +116,24 @@
         "label_en": "CAMS air-quality model forecast",
         "label_ur": "فضائی معیار کے ماڈل کی پیشگوئی",
         "direction": "up",
-        "share_pct": 9.7,
-        "value_text": "143 µg/m³"
-      },
-      {
-        "feature": "blh_mean_t",
-        "label_en": "Mixing height (how high smog can spread)",
-        "label_ur": "ہوا کے پھیلاؤ کی اونچائی",
-        "direction": "up",
-        "share_pct": 9.1,
-        "value_text": "86 m"
+        "share_pct": 8.8,
+        "value_text": "111 µg/m³"
       },
       {
         "feature": "obs_mean7",
         "label_en": "Last week's average smog",
         "label_ur": "پچھلے ہفتے کی اوسط اسموگ",
         "direction": "up",
-        "share_pct": 6.7,
-        "value_text": "260 µg/m³"
+        "share_pct": 8.3,
+        "value_text": "275 µg/m³"
+      },
+      {
+        "feature": "cams_bias7",
+        "label_en": "Recent CAMS error at this station",
+        "label_ur": "اسٹیشن پر ماڈل کی حالیہ غلطی",
+        "direction": "up",
+        "share_pct": 6.8,
+        "value_text": "157 µg/m³"
       }
     ],
     "2": [
@@ -142,7 +142,7 @@
         "label_en": "Time of year",
         "label_ur": "موسم",
         "direction": "up",
-        "share_pct": 47.7,
+        "share_pct": 46.8,
         "value_text": null
       },
       {
@@ -150,51 +150,51 @@
         "label_en": "CAMS air-quality model forecast",
         "label_ur": "فضائی معیار کے ماڈل کی پیشگوئی",
         "direction": "up",
-        "share_pct": 11.1,
-        "value_text": "186 µg/m³"
+        "share_pct": 10.5,
+        "value_text": "124 µg/m³"
       },
       {
         "feature": "obs_mean7",
         "label_en": "Last week's average smog",
         "label_ur": "پچھلے ہفتے کی اوسط اسموگ",
         "direction": "up",
-        "share_pct": 6.4,
-        "value_text": "260 µg/m³"
+        "share_pct": 7.2,
+        "value_text": "275 µg/m³"
       },
       {
-        "feature": "blh_mean_t",
-        "label_en": "Mixing height (how high smog can spread)",
-        "label_ur": "ہوا کے پھیلاؤ کی اونچائی",
+        "feature": "cams_bias7",
+        "label_en": "Recent CAMS error at this station",
+        "label_ur": "اسٹیشن پر ماڈل کی حالیہ غلطی",
         "direction": "up",
-        "share_pct": 5.1,
-        "value_text": "103 m"
+        "share_pct": 5.7,
+        "value_text": "157 µg/m³"
       }
     ]
   },
   "weather": [
     {
       "h": 0,
-      "wind_ms": 1.2,
-      "mixing_height_m": 118.0,
-      "rain_mm": 0.0,
-      "humidity_pct": 75.0,
-      "temp_c": 11.2
+      "wind_ms": 0.7,
+      "mixing_height_m": 67.0,
+      "rain_mm": 0.2,
+      "humidity_pct": 79.0,
+      "temp_c": 12.6
     },
     {
       "h": 1,
-      "wind_ms": 1.0,
-      "mixing_height_m": 86.0,
+      "wind_ms": 1.6,
+      "mixing_height_m": 142.0,
       "rain_mm": 0.0,
-      "humidity_pct": 78.0,
-      "temp_c": 12.2
+      "humidity_pct": 77.0,
+      "temp_c": 13.3
     },
     {
       "h": 2,
-      "wind_ms": 1.0,
-      "mixing_height_m": 103.0,
+      "wind_ms": 1.7,
+      "mixing_height_m": 197.0,
       "rain_mm": 0.0,
-      "humidity_pct": 74.0,
-      "temp_c": 13.5
+      "humidity_pct": 80.0,
+      "temp_c": 12.1
     }
   ],
   "fires_yesterday": null,
@@ -209,24 +209,24 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 255.9,
-          "aqi": 362,
+          "pm25": 279.4,
+          "aqi": 408,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 288.5,
-          "aqi": 426,
+          "pm25": 250.4,
+          "aqi": 351,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 280.9,
-          "aqi": 411,
+          "pm25": 228.4,
+          "aqi": 307,
           "category": "hazardous",
           "color": "#7e0023"
         }
@@ -243,26 +243,26 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 224.5,
-          "aqi": 299,
-          "category": "very_unhealthy",
-          "color": "#8f3f97"
+          "pm25": 248.3,
+          "aqi": 346,
+          "category": "hazardous",
+          "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 245.4,
-          "aqi": 341,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 215.3,
+          "aqi": 290,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 229.7,
-          "aqi": 309,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 202.2,
+          "aqi": 277,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         }
       ],
       "last_reading": null
@@ -277,31 +277,31 @@
         {
           "h": 0,
           "active": true,
-          "pm25": 293.3,
-          "aqi": 436,
+          "pm25": 327.8,
+          "aqi": 500,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": true,
-          "pm25": 299.1,
-          "aqi": 447,
+          "pm25": 271.4,
+          "aqi": 392,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": true,
-          "pm25": 280.1,
-          "aqi": 410,
+          "pm25": 239.7,
+          "aqi": 329,
           "category": "hazardous",
           "color": "#7e0023"
         }
       ],
       "last_reading": {
-        "date": "2026-12-31",
-        "pm25": 311.0
+        "date": "2027-01-01",
+        "pm25": 365.0
       }
     },
     {
@@ -314,26 +314,26 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 239.3,
-          "aqi": 328,
+          "pm25": 262.1,
+          "aqi": 374,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 267.7,
-          "aqi": 385,
+          "pm25": 232.2,
+          "aqi": 314,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 256.3,
-          "aqi": 362,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 219.9,
+          "aqi": 295,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         }
       ],
       "last_reading": null
@@ -348,24 +348,24 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 260.0,
-          "aqi": 370,
+          "pm25": 283.0,
+          "aqi": 415,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 290.6,
-          "aqi": 430,
+          "pm25": 253.2,
+          "aqi": 356,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 288.0,
-          "aqi": 425,
+          "pm25": 232.7,
+          "aqi": 315,
           "category": "hazardous",
           "color": "#7e0023"
         }
@@ -382,26 +382,26 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 225.7,
-          "aqi": 301,
+          "pm25": 250.4,
+          "aqi": 350,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 251.5,
-          "aqi": 353,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 211.0,
+          "aqi": 286,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 237.1,
-          "aqi": 324,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 203.3,
+          "aqi": 278,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         }
       ],
       "last_reading": null
@@ -416,26 +416,26 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 237.1,
-          "aqi": 324,
+          "pm25": 262.0,
+          "aqi": 374,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 262.3,
-          "aqi": 374,
+          "pm25": 228.3,
+          "aqi": 307,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 253.8,
-          "aqi": 357,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 213.0,
+          "aqi": 288,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         }
       ],
       "last_reading": null
@@ -450,24 +450,24 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 268.0,
-          "aqi": 385,
+          "pm25": 289.9,
+          "aqi": 429,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 301.2,
-          "aqi": 452,
+          "pm25": 266.9,
+          "aqi": 383,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 297.1,
-          "aqi": 443,
+          "pm25": 244.8,
+          "aqi": 339,
           "category": "hazardous",
           "color": "#7e0023"
         }
@@ -484,26 +484,26 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 244.1,
-          "aqi": 338,
+          "pm25": 270.0,
+          "aqi": 390,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 271.7,
-          "aqi": 393,
+          "pm25": 236.2,
+          "aqi": 322,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 265.1,
-          "aqi": 380,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 224.0,
+          "aqi": 299,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         }
       ],
       "last_reading": null
@@ -518,26 +518,26 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 227.2,
-          "aqi": 304,
+          "pm25": 251.2,
+          "aqi": 352,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 250.5,
-          "aqi": 351,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 219.4,
+          "aqi": 294,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 237.5,
-          "aqi": 325,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 204.7,
+          "aqi": 279,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         }
       ],
       "last_reading": null
@@ -552,26 +552,26 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 240.8,
-          "aqi": 331,
+          "pm25": 270.1,
+          "aqi": 390,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 272.0,
-          "aqi": 393,
+          "pm25": 234.4,
+          "aqi": 319,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 265.6,
-          "aqi": 381,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 221.6,
+          "aqi": 296,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         }
       ],
       "last_reading": null
@@ -586,24 +586,24 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 279.3,
-          "aqi": 408,
+          "pm25": 298.9,
+          "aqi": 447,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 309.6,
-          "aqi": 468,
+          "pm25": 281.3,
+          "aqi": 412,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 312.6,
-          "aqi": 474,
+          "pm25": 262.1,
+          "aqi": 374,
           "category": "hazardous",
           "color": "#7e0023"
         }
@@ -620,26 +620,26 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 244.0,
-          "aqi": 338,
+          "pm25": 270.0,
+          "aqi": 390,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 268.8,
-          "aqi": 387,
+          "pm25": 233.1,
+          "aqi": 316,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 259.8,
-          "aqi": 369,
-          "category": "hazardous",
-          "color": "#7e0023"
+          "pm25": 217.5,
+          "aqi": 292,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
         }
       ],
       "last_reading": null
@@ -654,24 +654,24 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 214.3,
-          "aqi": 289,
-          "category": "very_unhealthy",
-          "color": "#8f3f97"
-        },
-        {
-          "h": 1,
-          "active": false,
-          "pm25": 229.1,
-          "aqi": 308,
+          "pm25": 241.4,
+          "aqi": 333,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
+          "h": 1,
+          "active": false,
+          "pm25": 193.8,
+          "aqi": 269,
+          "category": "very_unhealthy",
+          "color": "#8f3f97"
+        },
+        {
           "h": 2,
           "active": false,
-          "pm25": 216.0,
-          "aqi": 291,
+          "pm25": 188.1,
+          "aqi": 263,
           "category": "very_unhealthy",
           "color": "#8f3f97"
         }
@@ -688,24 +688,24 @@
         {
           "h": 0,
           "active": false,
-          "pm25": 256.0,
-          "aqi": 362,
+          "pm25": 283.0,
+          "aqi": 416,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 1,
           "active": false,
-          "pm25": 282.0,
-          "aqi": 413,
+          "pm25": 245.7,
+          "aqi": 341,
           "category": "hazardous",
           "color": "#7e0023"
         },
         {
           "h": 2,
           "active": false,
-          "pm25": 279.5,
-          "aqi": 409,
+          "pm25": 228.0,
+          "aqi": 306,
           "category": "hazardous",
           "color": "#7e0023"
         }
@@ -714,11 +714,6 @@
     }
   ],
   "recent": [
-    {
-      "date": "2026-12-11",
-      "obs": 142.0,
-      "cams": 61.3
-    },
     {
       "date": "2026-12-12",
       "obs": 257.0,
@@ -818,6 +813,11 @@
       "date": "2026-12-31",
       "obs": 311.0,
       "cams": 81.0
+    },
+    {
+      "date": "2027-01-01",
+      "obs": 365.0,
+      "cams": 115.6
     }
   ],
   "sources": [
@@ -828,29 +828,29 @@
   ],
   "live_scorecard": {
     "0": {
-      "n": 12,
-      "mae": 61.6,
-      "bias": -44.6,
-      "category_hits": 0.5
+      "n": 13,
+      "mae": 62.4,
+      "bias": -46.6,
+      "category_hits": 0.538
     },
     "1": {
-      "n": 11,
-      "mae": 76.9,
-      "bias": -68.8,
-      "category_hits": 0.364
+      "n": 12,
+      "mae": 80.7,
+      "bias": -73.3,
+      "category_hits": 0.417
     },
     "2": {
-      "n": 10,
-      "mae": 60.2,
-      "bias": -55.7,
-      "category_hits": 0.4
+      "n": 11,
+      "mae": 64.7,
+      "bias": -60.6,
+      "category_hits": 0.455
     }
   },
   "alert": {
     "level": "hazardous",
     "should_send": true,
     "sent": false,
-    "message_en": "Lahore smog forecast - 2027-01-01\nToday: Hazardous (AQI 436, PM2.5 ~293 µg/m³)\nTomorrow: Hazardous (AQI 447, PM2.5 ~299 µg/m³)\n\nHealth emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
-    "message_ur": "لاہور اسموگ کی پیشگوئی\nآج: خطرناک (AQI 436)\nکل: خطرناک (AQI 447)\n\nصحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔"
+    "message_en": "Lahore smog forecast - 2027-01-02\nToday: Hazardous (AQI 500+, PM2.5 ~328 µg/m³)\nTomorrow: Hazardous (AQI 392, PM2.5 ~271 µg/m³)\n\nHealth emergency conditions. Everyone should stay indoors with windows closed. Get medical help quickly for trouble breathing or chest pain.",
+    "message_ur": "لاہور اسموگ کی پیشگوئی\nآج: خطرناک (AQI 500+)\nکل: خطرناک (AQI 392)\n\nصحت کے لیے ہنگامی صورتحال۔ سب لوگ کھڑکیاں بند کر کے گھر کے اندر رہیں۔ سانس لینے میں دشواری یا سینے میں درد ہو تو فوراً ڈاکٹر سے رجوع کریں۔"
   }
 }
